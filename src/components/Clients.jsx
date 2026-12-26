@@ -29,7 +29,7 @@ export function Clients() {
           <img key={x} src={clients[x].logo} alt={clients[x].name} />
         ))}
       </div>
-      <blockquote>
+      <blockquote data-reveal>
         “{quotes[n % quotes.length].text}”
         <small>{quotes[n % quotes.length].author}</small>
       </blockquote>

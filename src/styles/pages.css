@@ -1,17 +1,7 @@
-.banner {
-  padding: 95px 0;
-}
-.banner h1 {
-  font-size: clamp(40px, 4.4vw, 72px);
-  max-width: 900px;
-}
-.banner p {
-  max-width: 700px;
-}
 .split,
 .team {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 55px;
+  gap: clamp(36px, 5vw, 64px);
   align-items: start;
 }
 .wrap.split {
@@ -22,24 +12,35 @@
   gap: 10px;
   font-weight: 550;
   margin: 16px 0;
+  width: fit-content;
 }
 .link svg {
   width: 19px;
-  color: var(--blue);
+  color: var(--cyan);
 }
 .team img {
-  width: 94px;
-  border-radius: 10px;
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
+  border-radius: 14px;
   float: right;
-  margin-left: 20px;
+  margin-left: 22px;
+  box-shadow: 0 12px 28px -14px rgba(10, 36, 99, 0.35);
+}
+.team article small {
+  color: var(--slate);
+  font-size: 13px;
+}
+.team article p {
+  font-size: 15px;
 }
 .fact,
 form {
-  padding: 30px;
-  border-radius: 12px;
+  padding: 32px;
+  border-radius: var(--radius);
 }
 li {
-  color: #485f76;
+  color: #46607c;
   margin: 12px 0;
 }
 figure {
@@ -48,21 +49,38 @@ figure {
 figcaption {
   font-size: 13px;
   margin: 12px 0 32px;
+  color: var(--slate);
 }
 iframe {
   width: 100%;
   height: 900px;
   border: 0;
   display: block;
+  border-radius: var(--radius);
 }
 select,
 input,
 textarea {
   padding: 12px 14px;
-  border: 1px solid #bdcfe0;
-  border-radius: 6px;
+  border: 1px solid #c4d4e4;
+  border-radius: 8px;
   background: white;
   max-width: 100%;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+select:hover,
+input:hover,
+textarea:hover {
+  border-color: var(--cyan);
+}
+select:focus,
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(0, 155, 222, 0.18);
 }
 input,
 textarea,
@@ -82,5 +100,10 @@ textarea {
 }
 .prose {
   max-width: 760px;
-  font-size: 20px;
+  font-size: 19.5px;
+  line-height: 1.7;
+}
+.prose h2,
+.prose h3 {
+  margin-top: 40px;
 }

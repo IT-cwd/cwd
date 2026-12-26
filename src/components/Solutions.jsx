@@ -48,7 +48,7 @@ export function Solutions({ home = false }) {
           </select>
         </div>
       )}
-      <div className="grid">
+      <div className="grid" data-reveal-stagger>
         {services
           .filter(
             (s) =>

@@ -43,7 +43,7 @@ export function Gallery({ stage = "", all = false }) {
           </a>
         </div>
       )}
-      <div className="grid">
+      <div className="grid" data-reveal-stagger>
         {(all || stage
           ? projects
           : featured.map((slug) => projects.find((p) => p.slug === slug))

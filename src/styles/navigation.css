@@ -1,3 +1,17 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #ffffff;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+header.scrolled {
+  border-color: var(--line);
+  box-shadow: 0 10px 34px -18px rgba(10, 36, 99, 0.28);
+}
 .bar {
   height: 88px;
 }
@@ -25,14 +39,18 @@
   }
 }
 nav {
-  gap: clamp(20px, 2.65vw, 48px);
+  gap: clamp(20px, 2.65vw, 46px);
   font-size: 15px;
-  font-weight: 550;
+  font-weight: 600;
 }
 nav > div {
   position: relative;
   gap: 5px;
   height: 50px;
+}
+nav > div > a {
+  color: var(--ink);
+  transition: color 0.2s ease;
 }
 nav a:hover,
 nav .active,
@@ -41,29 +59,18 @@ nav .active,
 aside a:hover {
   color: var(--blue);
 }
+nav .active > a {
+  color: var(--royal);
+}
 nav .active:after {
   content: "";
   height: 2px;
-  background: var(--blue);
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--royal));
   position: absolute;
-  bottom: 2px;
+  bottom: 4px;
   left: 0;
   right: 0;
-}
-aside {
-  position: absolute;
-  top: 100%;
-  background: white;
-  color: var(--navy);
-  padding: 12px;
-  box-shadow: 0 14px 45px #02143326;
-  border-radius: 8px;
-  z-index: 5;
-  width: 260px;
-}
-aside a {
-  display: block;
-  padding: 9px 12px;
 }
 .mobile {
   display: none;

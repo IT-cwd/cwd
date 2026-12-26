@@ -4,7 +4,7 @@ const icons = { Globe2, Layers, FolderCheck, Users };
 export function Stats() {
   return (
     <div id="overview">
-      <div className="wrap stats">
+      <div className="wrap stats" data-reveal-stagger>
         {stats.map(({ icon, value, label }) => {
           const Icon = icons[icon];
           return (

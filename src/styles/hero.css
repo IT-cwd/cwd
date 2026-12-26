@@ -1,7 +1,7 @@
 .hero,
 .banner {
   position: relative;
-  background: center/cover #06264a;
+  background: center/cover #061a45;
   color: white;
   isolation: isolate;
   overflow: hidden;
@@ -15,26 +15,51 @@
   background:
     linear-gradient(
       90deg,
-      rgba(3, 24, 53, 0.94),
-      rgba(3, 30, 60, 0.74) 32%,
-      rgba(0, 36, 64, 0.17) 72%,
+      rgba(5, 20, 55, 0.95),
+      rgba(7, 30, 74, 0.8) 34%,
+      rgba(10, 36, 99, 0.24) 70%,
       transparent
     ),
-    linear-gradient(0deg, #001f43a8, transparent 38%);
+    linear-gradient(0deg, #05163b9e, transparent 40%);
+}
+/* The original CWD water banner has a nearly white background. */
+.hero.hero-intro:before {
+  background:
+    linear-gradient(
+      90deg,
+      #041838f5 0%,
+      #062554dd 36%,
+      #0a3d7a5e 72%,
+      #0d68a626
+    ),
+    linear-gradient(0deg, #051a3ed9, transparent 34%);
 }
 .contours {
   position: absolute;
   right: -1%;
   bottom: -4%;
   width: 45%;
-  stroke: #bcf4ff;
+  stroke: #8ad9ff;
   stroke-width: 1;
-  opacity: 0.37;
+  opacity: 0.34;
   fill: none;
   z-index: -1;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .contours {
+    animation: contour-drift 22s ease-in-out infinite alternate;
+  }
+}
+@keyframes contour-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-16px) translateX(10px);
+  }
+}
 .cover {
-  height: clamp(590px, 69vh, 820px);
+  height: clamp(600px, 70vh, 840px);
   display: flex;
   align-items: center;
   position: relative;
@@ -46,7 +71,7 @@ small {
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--cyan);
 }
 .label {
   gap: 14px;
@@ -55,69 +80,45 @@ small {
   content: "";
   width: 42px;
   height: 2px;
-  background: #0ca8ee;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
 }
 .hero .label,
 .banner .label {
-  color: #fff;
+  color: var(--cyan-bright);
   letter-spacing: 0.19em;
   font-size: 13px;
 }
 .hero .label:before {
-  background: #43c8ff;
-}
-h1,
-h2,
-h3,
-b {
-  font-family: Manrope, Arial, sans-serif;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
-  margin: 0;
-  font-weight: 750;
+  background: linear-gradient(90deg, var(--cyan-bright), transparent);
 }
 h1 {
-  font-size: clamp(60px, 5.75vw, 94px);
-  margin: 23px 0;
-  letter-spacing: -0.048em;
-  line-height: 1.06;
+  font-size: clamp(56px, 5.5vw, 92px);
+  margin: 24px 0;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
   max-width: 11em;
 }
 h1 span {
-  color: #52c8fa;
+  color: var(--cyan-bright);
 }
 p {
-  color: #506378;
+  color: var(--slate);
   margin: 14px 0 22px;
 }
 .hero p,
 .banner p,
 .lead {
   font-size: clamp(17px, 1.37vw, 21px);
-  line-height: 1.6;
+  line-height: 1.65;
   max-width: 31em;
-  color: #f5faff;
+  color: #f2f8ff;
   margin: 0;
 }
 .actions {
   gap: 16px;
   flex-wrap: wrap;
-  margin-top: 32px;
-}
-.hero .btn {
-  background: #0968eb;
-}
-.hero .btn:hover {
-  background: #0053c5;
-}
-.hero .outline {
-  background: #ffffff07;
-  border: 1px solid #ffffffbf;
-}
-.hero .outline:hover,
-.controls button:hover {
-  background: white;
-  color: var(--navy);
+  margin-top: 34px;
 }
 .controls {
   position: absolute;
@@ -125,16 +126,21 @@ p {
   width: 100%;
   gap: 12px;
   font-size: 14px;
-  color: #c1cede;
+  color: #b9c9dd;
   font-variant-numeric: tabular-nums;
 }
-.controls button,
-.round {
+.controls button {
   width: 44px;
   height: 44px;
-  border: 1px solid #ffffff91;
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
   color: white;
+  background: rgba(255, 255, 255, 0.05);
+}
+.controls button:hover {
+  background: white;
+  color: var(--navy);
+  border-color: white;
 }
 .controls svg {
   width: 20px;
@@ -145,13 +151,16 @@ p {
 }
 .track {
   height: 2px;
-  width: 124px;
-  background: #ffffff54;
+  width: 132px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
 }
 .track i {
   display: block;
-  background: #4dcaff;
+  background: linear-gradient(90deg, var(--cyan), var(--cyan-bright));
   height: 100%;
+  transition: width 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 .controls a {
   margin-left: auto;
@@ -162,21 +171,15 @@ p {
   font-size: 13px;
   font-weight: 500;
 }
-
-/* The original CWD water banner has a nearly white background. */
-.hero.hero-intro:before {
-  background:
-    linear-gradient(
-      90deg,
-      #021b3df7 0%,
-      #042854d9 36%,
-      #09467b61 72%,
-      #0d68a626
-    ),
-    linear-gradient(0deg, #041e42d9, transparent 32%);
+.banner {
+  padding: clamp(96px, 10vw, 128px) 0;
 }
-@media (max-width: 900px) {
-  .hero.hero-intro:before {
-    background: linear-gradient(90deg, #021b3df2, #032851bd 68%, #05386391);
-  }
+.banner h1 {
+  font-size: clamp(40px, 4.4vw, 70px);
+  max-width: 900px;
+  color: white;
+}
+.banner p {
+  max-width: 700px;
+  color: var(--sky);
 }

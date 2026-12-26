@@ -4,24 +4,30 @@ import { links, nav, socialLinks, url } from "../config/site";
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="wrap footer-columns">
-        <div>
-          <h3>Quick Links</h3>
-          {["about", "solutions", "careers", "contact"].map((key) => (
-            <a key={key} href={url(key)}>
-              {nav[key]}
-            </a>
-          ))}
+      <div className="wrap footer-top">
+        <div className="footer-brand">
+          <a href="/" aria-label="Clear Water Dynamics home">
+            <img
+              src="/img/logo_white.png"
+              alt="Clear Water Dynamics"
+              width="196"
+              height="90"
+            />
+          </a>
+          <p>
+            Water, environment and infrastructure planning. Bengaluru, India.
+          </p>
         </div>
-        <div>
-          <h3>Resources</h3>
-          <a href="/projects/">Portfolio</a>
-          <a href="/brochure.html">Brochure</a>
-          <a href="/blog/">Blog</a>
-          <a href={links.customer || "/customer-portal/"}>Customer Portal</a>
-        </div>
+        <nav className="footer-nav" aria-label="Footer">
+          {["about", "solutions", "projects", "careers", "blog", "contact"].map(
+            (key) => (
+              <a key={key} href={url(key)}>
+                {nav[key]}
+              </a>
+            ),
+          )}
+        </nav>
         <div className="footer-social">
-          <h3>Follow Us</h3>
           <div>
             {Object.entries(socialLinks).map(([name, href]) => (
               <a
@@ -38,8 +44,14 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="footer-copyright">
-        © {new Date().getFullYear()} Clear Water Dynamics
+      <div className="footer-bottom">
+        <div className="wrap footer-bottom-row">
+          <span>© {new Date().getFullYear()} Clear Water Dynamics</span>
+          <a href="/projects/">Portfolio</a>
+          <a href="/brochure.html">Brochure</a>
+          <a href={links.customer || "/customer-portal/"}>Customer Portal</a>
+          <span>Engineering Every Drop.</span>
+        </div>
       </div>
     </footer>
   );

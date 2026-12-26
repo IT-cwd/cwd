@@ -32,7 +32,7 @@ export function App({ path }) {
       </main>
       {page !== "contact" && (
         <div className="cta">
-          <div className="wrap row">
+          <div className="wrap row" data-reveal>
             <h2>Discuss your water challenge</h2>
             <Button to="/contact/">Contact Us</Button>
           </div>
