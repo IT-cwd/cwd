@@ -1,73 +1,113 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { nav, url } from "../config/site";
 import { services } from "../content/solutions.json";
 import { Logo } from "./Logo";
 
+function Navigation({ page, mobile = false }) {
+  return (
+    <nav
+      className={mobile ? "mobile-links" : "desktop-links"}
+      aria-label="Main"
+    >
+      {Object.entries(nav)
+        .filter(([key]) => key !== "contact")
+        .map(([key, label]) => (
+          <div
+            key={key}
+            className={page === key ? "nav-item active" : "nav-item"}
+          >
+            {(!mobile || key !== "solutions") && (
+              <a
+                href={url(key)}
+                aria-current={page === key ? "location" : undefined}
+              >
+                {label}
+              </a>
+            )}
+            {key === "solutions" && (
+              <details className="solutions-menu">
+                <summary aria-label={mobile ? undefined : "Solution menu"}>
+                  {mobile && label}
+                  <ChevronDown size={mobile ? 19 : 16} aria-hidden="true" />
+                </summary>
+                <div className="solution-links">
+                  {mobile && <a href={url(key)}>All solutions</a>}
+                  {services.map(({ key, name }) => (
+                    <a key={key} href={url("solutions/" + key)}>
+                      {name}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
+        ))}
+    </nav>
+  );
+}
+
 export function Header({ page }) {
-  const [open, set] = useState(false),
-    [drop, toggle] = useState(false);
+  const header = useRef(null);
   useEffect(() => {
-    const close = (e) => {
-      if (
-        e.key === "Escape" ||
-        (e.type === "click" && !e.target.closest("header"))
-      ) {
-        set(false);
-        toggle(false);
+    const element = header.current;
+    const menu = element.querySelector(".mobile-menu");
+    const close = () => {
+      element.querySelectorAll("details[open]").forEach((item) => {
+        item.open = false;
+      });
+    };
+    const outside = (event) => {
+      if (!element.contains(event.target)) close();
+    };
+    const escape = (event) => {
+      if (event.key !== "Escape") return;
+      const current =
+        element.querySelector(".solutions-menu[open]") || (menu.open && menu);
+      if (current) {
+        current.open = false;
+        current.querySelector("summary").focus();
       }
     };
-    document.addEventListener("click", close);
-    document.addEventListener("keydown", close);
+    const resetSubmenu = () => {
+      if (!menu.open) menu.querySelector(".solutions-menu").open = false;
+    };
+    const breakpoint = window.matchMedia("(max-width: 960px)");
+    breakpoint.addEventListener("change", close);
+    menu.addEventListener("toggle", resetSubmenu);
+    document.addEventListener("pointerdown", outside, true);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    // Do not close a menu opened while the rest of the page is still loading.
+    const onRestore = (event) => {
+      if (event.persisted) close();
+    };
+    window.addEventListener("pageshow", onRestore);
     return () => {
-      document.removeEventListener("click", close);
-      document.removeEventListener("keydown", close);
+      breakpoint.removeEventListener("change", close);
+      menu.removeEventListener("toggle", resetSubmenu);
+      document.removeEventListener("pointerdown", outside, true);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+      window.removeEventListener("pageshow", onRestore);
     };
   }, []);
+
   return (
-    <header>
+    <header className="site-header" ref={header}>
       <div className="wrap bar">
         <Logo />
-        <nav className={open ? "open" : ""}>
-          {Object.entries(nav)
-            .filter(([key]) => key !== "contact")
-            .map(([k, v]) => (
-              <div key={k} className={page === k ? "active" : ""}>
-                <a href={url(k)}>{v}</a>
-                {k === "solutions" && (
-                  <>
-                    <button
-                      aria-label="Solution menu"
-                      aria-expanded={drop}
-                      onClick={() => toggle(!drop)}
-                    >
-                      <ChevronDown size={15} />
-                    </button>
-                    {drop && (
-                      <aside>
-                        {services.map(({ key, name }) => (
-                          <a key={key} href={url("solutions/" + key)}>
-                            {name}
-                          </a>
-                        ))}
-                      </aside>
-                    )}
-                  </>
-                )}
-              </div>
-            ))}
-        </nav>
+        <Navigation page={page} />
         <a className="btn contact" href="/contact/">
           Contact Us <ArrowUpRight size={18} />
         </a>
-        <button
-          aria-label="Navigation menu"
-          aria-expanded={open}
-          className="mobile"
-          onClick={() => set(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
+        <details className="mobile-menu">
+          <summary aria-label="Navigation menu" className="mobile">
+            <Menu className="menu-icon" aria-hidden="true" />
+            <X className="close-icon" aria-hidden="true" />
+          </summary>
+          <Navigation page={page} mobile />
+        </details>
       </div>
     </header>
   );

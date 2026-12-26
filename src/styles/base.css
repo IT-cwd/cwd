@@ -11,17 +11,41 @@
 }
 html {
   scroll-behavior: smooth;
-  --blue: #0759cc;
-  --navy: #09234a;
-  --line: #dbe4ed;
+  /* Brand palette: navy, royal blue and cyan, from the CWD logo. */
+  --navy: #0a2463; /* deep brand navy: headings, footers, hero */
+  --navy-deep: #061a45; /* darkest navy: hero overlays, footer */
+  --royal: #033ea2; /* logo blue: links, buttons */
+  --blue: var(--royal);
+  --cyan: #009bde; /* logo light blue: highlights */
+  --cyan-bright: #45c1f2; /* cyan for text on navy */
+  --sky: #9ed8f5; /* pale blue: text and rules on dark backgrounds */
+  --mist: #eef4fb; /* page tint behind cards */
+  --paper: #ffffff;
+  --ink: #12253b; /* body text */
+  --slate: #51626f; /* secondary text */
+  --line: #d5e0ec; /* borders and rules */
+  --shadow-card: 0 24px 48px -20px rgba(10, 36, 99, 0.24);
+  --shadow-pop: 0 10px 24px -10px rgba(3, 62, 162, 0.35);
+  --radius: 14px;
 }
 body {
   margin: 0;
-  color: var(--navy);
+  background: var(--paper);
+  color: var(--ink);
   font:
-    16px/1.6 Inter,
+    16.5px/1.65 Inter,
     Arial,
     sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: var(--cyan);
+  color: white;
+}
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
 }
 a {
   color: inherit;
@@ -74,4 +98,57 @@ nav > div,
 .logos {
   justify-content: space-between;
   gap: 24px;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+b {
+  font-family: Manrope, Arial, sans-serif;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  margin: 0;
+  font-weight: 800;
+  color: var(--navy);
+  text-wrap: balance;
+}
+.blue {
+  color: var(--blue);
+}
+
+/* Reveal-on-scroll: enabled only when JS is running, and only for
+   visitors who allow motion. Elements start visible in static HTML. */
+.js [data-reveal],
+.js [data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.21, 0.6, 0.27, 1);
+}
+.js [data-reveal].in,
+.js [data-reveal-stagger].in > * {
+  opacity: 1;
+  transform: none;
+}
+.js [data-reveal-stagger].in > *:nth-child(2) {
+  transition-delay: 0.07s;
+}
+.js [data-reveal-stagger].in > *:nth-child(3) {
+  transition-delay: 0.14s;
+}
+.js [data-reveal-stagger].in > *:nth-child(n + 4) {
+  transition-delay: 0.21s;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal],
+  .js [data-reveal-stagger] > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

@@ -4,26 +4,83 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: 0.2s;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 .btn {
-  background: var(--blue);
+  background: var(--royal);
   color: white;
-  gap: 18px;
-  border-radius: 7px;
+  gap: 16px;
+  border-radius: 9px;
   font-size: 15px;
-  font-weight: 600;
-  padding: 0 24px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  padding: 0 26px;
   height: 54px;
   white-space: nowrap;
   width: max-content;
+  box-shadow: var(--shadow-pop);
+}
+.btn svg {
+  transition: transform 0.2s ease;
 }
 .btn:hover {
-  background: #0647ab;
+  background: var(--navy);
   transform: translateY(-2px);
+  box-shadow: 0 16px 34px -12px rgba(6, 26, 69, 0.45);
+}
+.btn:hover svg {
+  transform: translateX(3px);
+}
+.btn:active {
+  transform: translateY(0);
 }
 .btn.contact {
   height: 46px;
   padding: 0 21px;
-  gap: 13px;
+  gap: 11px;
+  font-size: 14px;
+}
+.outline {
+  background: transparent;
+  border: 1px solid var(--royal);
+  color: var(--royal);
+  box-shadow: none;
+}
+.outline:hover {
+  background: var(--royal);
+  color: white;
+}
+.hero .btn {
+  background: var(--cyan);
+  box-shadow: 0 12px 30px -10px rgba(0, 155, 222, 0.55);
+}
+.hero .btn:hover {
+  background: #007fc0;
+}
+.hero .outline {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: white;
+  box-shadow: none;
+}
+.hero .outline:hover {
+  background: white;
+  color: var(--navy);
+}
+.round {
+  color: var(--royal);
+  border: 1px solid var(--line);
+  background: white;
+}
+.round:hover {
+  background: var(--royal);
+  border-color: var(--royal);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-pop);
 }

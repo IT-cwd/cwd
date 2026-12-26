@@ -2,7 +2,7 @@
   .wrap {
     width: 90%;
   }
-  nav {
+  .desktop-links {
     gap: 18px;
     font-size: 14px;
   }
@@ -14,59 +14,18 @@
     width: 34px;
   }
   .grid {
-    gap: 18px;
+    gap: 20px;
   }
   .card > div {
-    padding: 16px;
+    padding: 18px;
   }
   .card h3 {
     font-size: 20px;
   }
 }
-@media (max-width: 900px) {
-  .bar {
-    height: 74px;
-    gap: 16px;
-  }
-  .brand {
-    flex-basis: 225px;
-  }
-  .bar .contact {
-    margin-left: auto;
-    height: 40px;
-    font-size: 13px;
-    padding: 0 15px;
-  }
-  .mobile {
-    display: block;
-  }
-  nav {
-    display: none;
-  }
-  nav.open {
-    display: block;
-    position: absolute;
-    top: 74px;
-    left: 0;
-    right: 0;
-    background: white;
-    z-index: 5;
-    padding: 10px 5% 22px;
-    max-height: 80vh;
-    overflow: auto;
-  }
-  nav > div {
-    height: auto;
-    min-height: 46px;
-    flex-wrap: wrap;
-  }
-  nav button {
-    padding: 12px;
-  }
-  aside {
-    position: static;
-    width: 100%;
-    box-shadow: none;
+@media (max-width: 960px) {
+  header {
+    background: rgba(255, 255, 255, 0.97);
   }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -77,8 +36,8 @@
   .stats {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px 0;
-    padding: 32px 0;
+    gap: 30px 0;
+    padding: 36px 0;
   }
   .stats > div:nth-child(n) {
     width: auto;
@@ -87,6 +46,12 @@
   .stats > div:nth-child(odd) {
     border: 0;
     padding: 0;
+  }
+  .card:hover {
+    transform: none;
+  }
+  .card:hover img {
+    transform: none;
   }
 }
 @media (max-width: 680px) {
@@ -99,13 +64,13 @@
   .hero:before,
   .banner:before {
     background:
-      linear-gradient(90deg, #021d3ad9, #04254255),
-      linear-gradient(0deg, #031d3a99, transparent);
+      linear-gradient(90deg, rgba(5, 22, 58, 0.88), rgba(7, 32, 78, 0.42)),
+      linear-gradient(0deg, rgba(5, 22, 58, 0.66), transparent);
   }
   .cover {
     height: auto;
-    min-height: 585px;
-    padding: 72px 0 125px;
+    min-height: clamp(490px, 72svh, 635px);
+    padding: clamp(42px, 8svh, 74px) 0 108px;
   }
   .hero .label,
   .banner .label,
@@ -116,8 +81,8 @@
     width: 32px;
   }
   h1 {
-    font-size: clamp(36px, 10.5vw, 60px);
-    line-height: 1.1;
+    font-size: clamp(32px, 10.25vw, 60px);
+    line-height: 1.08;
     margin: 22px 0;
   }
   .hero p,
@@ -136,13 +101,16 @@
   .controls a {
     display: none;
   }
-  .controls button,
+  .controls button {
+    width: 44px;
+    height: 44px;
+  }
   .round {
-    width: 39px;
-    height: 39px;
+    width: 44px;
+    height: 44px;
   }
   .track {
-    width: 86px;
+    width: clamp(44px, 20vw, 86px);
   }
   .contours {
     width: 95%;
@@ -150,7 +118,7 @@
   }
   .stats > div:nth-child(n) {
     gap: 10px;
-    font-size: 11px;
+    font-size: 12px;
     align-items: flex-start;
   }
   .stats b {
@@ -163,11 +131,12 @@
   .grid,
   .split,
   .team {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .block,
   .banner {
-    padding: 50px 0;
+    padding-top: 56px;
+    padding-bottom: 56px;
   }
   .row {
     flex-wrap: wrap;
@@ -182,6 +151,10 @@
   blockquote {
     font-size: 20px;
   }
+  blockquote:before {
+    font-size: 64px;
+    margin-bottom: 18px;
+  }
   .team {
     gap: 22px;
   }
@@ -194,44 +167,11 @@
   .card img {
     height: 185px;
   }
-  .bar .contact {
-    gap: 5px;
+  .cta .wrap.row {
+    border-radius: 18px;
   }
-  .bar {
-    gap: 10px;
-  }
-  .bar .contact {
-    padding-inline: 10px;
-  }
-}
-@media (max-width: 419px) {
-  .brand {
-    flex: 0 0 116px;
-    overflow: hidden;
-  }
-  .brand .logo {
-    max-width: none;
-    width: 242px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  * {
-    transition: none !important;
-  }
-}
-
-.hero .serviceTitle {
-  font-size: clamp(40px, 5vw, 78px);
-}
-@media (min-width: 681px) {
-  .cover {
-    min-height: 640px;
-  }
-  .cover:has(.serviceTitle) {
-    padding-bottom: 80px;
+  .footer-brand img {
+    width: 172px;
   }
 }
 @media (max-width: 400px) {
@@ -248,5 +188,112 @@
   }
   .stats b {
     font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+.hero .serviceTitle {
+  font-size: clamp(40px, 5vw, 78px);
+}
+@media (min-width: 681px) {
+  .cover {
+    height: auto;
+    min-height: clamp(535px, 72svh, 820px);
+    padding: 56px 0 112px;
+  }
+}
+@media (max-width: 400px) {
+  .hero .btn {
+    box-shadow: none;
+  }
+  .hero .actions {
+    gap: 8px;
+  }
+}
+
+/* Keep text and form controls inside their columns at intermediate widths. */
+.cover > div,
+.grid > *,
+.split > *,
+.team > * {
+  min-width: 0;
+}
+main h1,
+main h2,
+main h3,
+main .link,
+main p,
+.project-figures dt {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .split,
+  .team {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .actions select {
+    font-size: 16px;
+    min-width: 0;
+  }
+}
+@media (max-width: 680px) {
+  .controls {
+    gap: 10px;
+    bottom: 30px;
+  }
+  .controls strong {
+    margin-left: 6px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats > div:nth-child(even) {
+    padding-left: 12px;
+  }
+  .stats > div:nth-child(odd) {
+    padding-right: 8px;
+  }
+  .stats b {
+    font-size: clamp(21px, 6vw, 27px);
+  }
+  .block {
+    padding-block: clamp(34px, 9vw, 50px);
+  }
+  .hero .actions {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 359px) {
+  .hero .actions .btn {
+    width: 100%;
+    height: 44px;
+  }
+  .stats > div:nth-child(n) {
+    flex-direction: column;
+  }
+  .project-figures > div {
+    flex-wrap: wrap;
+  }
+}
+
+.hero h1 {
+  color: white;
+}
+@media (max-width: 680px) {
+  .hero .serviceTitle {
+    font-size: clamp(32px, 8.6vw, 42px);
+  }
+  .hero.hero-intro:before {
+    background: linear-gradient(90deg, #021b3df2, #032851bd 68%, #05386391);
+  }
+  .banner h1 {
+    font-size: clamp(30px, 8.5vw, 40px);
   }
 }

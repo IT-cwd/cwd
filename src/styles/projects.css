@@ -1,5 +1,5 @@
 .case-study .banner {
-  padding: clamp(36px, 4.4vw, 76px) 0;
+  padding: clamp(40px, 4.8vw, 84px) 0;
 }
 .case-study .banner h1 {
   font-size: clamp(32px, 3.6vw, 58px);
@@ -23,7 +23,7 @@
   gap: 9px;
 }
 .project-meta svg {
-  color: #80dbff;
+  color: var(--cyan-bright);
 }
 .back-projects {
   font-size: 14px;
@@ -38,7 +38,7 @@
   gap: clamp(36px, 6vw, 110px);
 }
 .project-overview {
-  padding-bottom: 64px;
+  padding-bottom: 72px;
 }
 .project-overview h2 {
   margin: 0 0 16px;
@@ -48,7 +48,7 @@
   font-family: Manrope, Arial, sans-serif;
   color: var(--navy);
   font-size: clamp(21px, 1.75vw, 30px);
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.42;
   letter-spacing: -0.025em;
   margin: 0;
@@ -62,8 +62,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 19px 0;
+  padding: 20px 0;
   border-bottom: 1px solid var(--line);
+  transition: border-color 0.25s ease;
+}
+.project-figures > div:hover {
+  border-color: var(--cyan);
 }
 .project-figures dt {
   font-size: 16px;
@@ -74,13 +78,14 @@
 .project-figures svg {
   width: 28px;
   height: 28px;
-  color: #087abc;
+  color: var(--cyan);
 }
 .project-figures dd {
   margin: 0;
-  color: var(--blue);
+  color: var(--royal);
   font:
-    750 clamp(26px, 2.55vw, 44px)/1.15 Manrope,
+    750 clamp(26px, 2.55vw, 44px) / 1.15 Manrope,
+    Arial,
     sans-serif;
   letter-spacing: -0.045em;
   white-space: nowrap;
@@ -96,8 +101,9 @@
   display: block;
   background: #f2f6f9;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--radius);
   cursor: zoom-in;
+  box-shadow: 0 20px 44px -24px rgba(10, 36, 99, 0.28);
 }
 .drawing-preview img {
   width: 100%;
@@ -113,15 +119,16 @@
   padding: 12px;
   color: white;
   background: var(--navy);
-  box-shadow: 0 2px 10px #09234a29;
+  box-shadow: 0 2px 10px rgba(10, 36, 99, 0.25);
+  transition: background 0.2s ease;
 }
 .drawing-preview:hover span,
 .project-drawing dialog button:hover {
-  background: var(--blue);
+  background: var(--royal);
 }
 .project-drawing figcaption {
   margin: 12px 0 0;
-  color: #506378;
+  color: var(--slate);
   line-height: 1.5;
 }
 .project-drawing dialog {
@@ -129,10 +136,10 @@
   max-width: none;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 .project-drawing dialog::backdrop {
-  background: #02162ee0;
+  background: #05163be0;
 }
 .project-drawing dialog img {
   width: 100%;
@@ -148,8 +155,8 @@ body:has(.project-drawing dialog[open]) {
   overflow: hidden;
 }
 .project-method {
-  background: #f2f7fc;
-  padding: 60px 0;
+  background: var(--mist);
+  padding: 68px 0;
 }
 .project-method .wrap {
   align-items: start;
@@ -169,17 +176,17 @@ body:has(.project-drawing dialog[open]) {
   gap: 18px;
   counter-increment: steps;
   margin: 0;
-  padding: 15px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
 .project-method li:before {
   content: counter(steps, decimal-leading-zero);
-  font-weight: 650;
-  color: var(--blue);
+  font-weight: 700;
+  color: var(--cyan);
 }
 .project-impact {
-  padding-left: 24px;
-  border-left: 3px solid #0ca8ee;
+  padding-left: 26px;
+  border-left: 3px solid var(--cyan);
 }
 .project-impact p {
   margin-top: 14px;
@@ -188,7 +195,7 @@ body:has(.project-drawing dialog[open]) {
   margin-top: 40px;
 }
 .project-next {
-  padding: 36px 0;
+  padding: 40px 0;
   display: flex;
   justify-content: flex-end;
 }
@@ -196,13 +203,16 @@ body:has(.project-drawing dialog[open]) {
   gap: 24px;
   font-weight: 600;
   font-size: 18px;
+  color: var(--navy);
+  transition: color 0.2s ease;
 }
 .project-next small {
   display: block;
   margin-bottom: 4px;
+  color: var(--cyan);
 }
 .project-next a:hover {
-  color: var(--blue);
+  color: var(--royal);
 }
 @media (max-width: 960px) {
   .project-overview,
@@ -218,7 +228,7 @@ body:has(.project-drawing dialog[open]) {
     padding-bottom: 40px;
   }
   .project-method {
-    padding: 38px 0;
+    padding: 42px 0;
   }
 }
 @media (max-width: 550px) {
