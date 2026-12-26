@@ -5,72 +5,172 @@ import {
   mkdtempSync,
   readFileSync,
   readdirSync,
-  writeFileSync,
   rmSync,
+  writeFileSync,
 } from "node:fs";
-import { pathToFileURL } from "node:url";
-import { resolve } from "node:path";
-import { writePortfolio } from "./portfolio.mjs";
-
+import { dirname, join, resolve } from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import assert from "node:assert/strict";
 import { withBuildLock } from "./build-lock.mjs";
 import { publish } from "./publish.mjs";
-import { execFileSync } from "node:child_process";
-
+import { writeFeed } from "./project-feed.mjs";
+import { webPath, filePath, aliases } from "../src/config/paths.js";
+import { links } from "../src/config/site.js";
+process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 const targets = ["dist", "preview"];
-async function generate(stage, target) {
-  const dir = stage + "/" + target;
-  const offline = target === "preview";
-  const options = {
-    bundle: true,
-    jsx: "automatic",
-    external: ["/*.woff2"],
-    define: { "process.env.NODE_ENV": '"production"' },
-    ...(offline
-      ? {
-          jsxImportSource: "offline",
-          alias: { "offline/jsx-runtime": "./scripts/preview-runtime.js" },
+const read = (file) => readFileSync(file, "utf8");
+const require = createRequire(import.meta.url);
+const favicon = readFileSync("public/img/brand/cwd-favicon.png").toString(
+  "base64",
+);
+const styles = ["foundation", "practice", "work", "people", "responsive"]
+  .map((k) => read("src/styles/" + k + ".css"))
+  .join("\n");
+function save(dir, path, content) {
+  const out = join(dir, path);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, content);
+}
+function media(dir, pages, offline) {
+  const assets = new Set(
+    pages.flatMap((p) =>
+      Array.from(p.markup.matchAll(/data-art="([^"]+)"/g), (m) => m[1]),
+    ),
+  );
+  for (const file of ["planning", "earthworks", "pumps"])
+    assets.add("/img/photos/" + file + ".jpg");
+  const images = [];
+  for (const file of assets) {
+    assert(/^\/img\/[\w/-]+\.(jpg|png)$/.test(file), file);
+    const source = "public" + file;
+    let url = file;
+    if (offline) {
+      let bytes = readFileSync(source);
+      let type = file.endsWith(".png") ? "png" : "jpeg";
+      if (!file.includes("/brand/")) {
+        try {
+          const width = file.includes("/clients/")
+            ? 220
+            : file.includes("/photos/")
+              ? 960
+              : null;
+          bytes = execFileSync(
+            "cwebp",
+            [
+              "-quiet",
+              "-q",
+              "84",
+              ...(width ? ["-resize", String(width), "0"] : []),
+              source,
+              "-o",
+              "-",
+            ],
+            { maxBuffer: 5000000 },
+          );
+          type = "webp";
+        } catch (err) {
+          if (err.code !== "ENOENT") throw err;
         }
-      : {}),
-  };
-  cpSync("public", dir, { recursive: true });
-  for (const font of ["inter", "manrope"]) {
-    cpSync(
-      `node_modules/@fontsource-variable/${font}/files/${font}-latin-wght-normal.woff2`,
-      dir + "/" + font + ".woff2",
-    );
+      }
+      url = "data:image/" + type + ";base64," + bytes.toString("base64");
+    } else cpSync(source, join(dir, file));
+    images.push('[data-art="' + file + '"]{background-image:url(' + url + ")}");
   }
-  await build({
-    ...options,
-    entryPoints: ["src/client.jsx"],
-    minify: true,
-    outfile: dir + "/site.js",
+  save(dir, "illustrations.css", images.join("\n"));
+  const fonts = ["inter", "manrope"].map((name) => {
+    const source =
+      "node_modules/@fontsource-variable/" +
+      name +
+      "/files/" +
+      name +
+      "-latin-wght-normal.woff2";
+    const path = name + ".woff2";
+    if (!offline) cpSync(source, join(dir, path));
+    const url = offline
+      ? "data:font/woff2;base64," + readFileSync(source).toString("base64")
+      : "/" + path;
+    return (
+      "@font-face{font-family:" +
+      name +
+      ";font-style:normal;font-weight:100 900;font-display:swap;src:url(" +
+      url +
+      ")}"
+    );
   });
-  const renderer = resolve(stage, target + ".cjs");
+  save(dir, "design.css", fonts.join("\n") + styles);
+  cpSync("public/licenses", join(dir, "licenses"), { recursive: true });
+}
+async function generate(stage, target) {
+  const offline = target === "preview",
+    dir = join(stage, target);
+  const opts = {
+    jsx: "automatic",
+    minify: true,
+    bundle: true,
+    define: {
+      "process.env.NODE_ENV": '"production"',
+      __OFFLINE__: String(offline),
+    },
+  };
+  const serverFile = resolve(stage, target + ".cjs");
   await build({
-    ...options,
+    ...opts,
     entryPoints: ["src/render.jsx"],
     platform: "node",
-    outfile: renderer,
+    format: "cjs",
+    outfile: serverFile,
   });
-  const { pages } = (await import(pathToFileURL(renderer))).default;
-  for (const [route, html] of Object.entries(pages)) {
-    if (route && !/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(route))
-      throw Error("Invalid route " + route);
-    if (offline)
-      writeFileSync(
-        dir + "/" + (route.replaceAll("/", "-") || "index") + ".html",
-        html,
-      );
-    else {
-      mkdirSync(dir + "/" + route, { recursive: true });
-      writeFileSync(dir + "/" + route + "/index.html", html);
+  const { pages } = require(serverFile);
+  await build({
+    ...opts,
+    entryPoints: ["src/client.jsx"],
+    outfile: join(dir, "experience.js"),
+  });
+  media(dir, pages, offline);
+  if (!offline) {
+    writeFeed(dir);
+    cpSync("public/networks-lite.json", join(dir, "networks-lite.json"));
+    cpSync(
+      "public/img/brand/cwd-favicon.png",
+      join(dir, "img/brand/cwd-favicon.png"),
+    );
+  }
+  const route = (key) => (offline ? key + ".html" : webPath(key));
+  const urls = new Set(pages.map((p) => route(p.page)));
+  assert.equal(urls.size, pages.length);
+  const base = offline ? "" : "/";
+  const icon = offline
+    ? "data:image/png;base64," + favicon
+    : "/img/brand/cwd-favicon.png";
+  for (const { page, title, markup } of pages) {
+    assert(/^[a-z0-9-]+$/.test(page), page);
+    const safeTitle = title
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll('"', "&quot;");
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle} | Clear Water Dynamics</title><meta name="description" content="${safeTitle} at Clear Water Dynamics, a water engineering consultancy in Bengaluru."><link rel="icon" href="${icon}"><link rel="stylesheet" href="${base}design.css"><link rel="stylesheet" href="${base}illustrations.css"><script defer src="${base}experience.js"></script></head><body data-page="${page}"><div id="cwd">${markup}</div></body></html>`;
+    assert(!/NaN|undefined|data-art=""/.test(html), page);
+    for (const [, link] of markup.matchAll(/href="([^"]+)"/g)) {
+      if (link.startsWith("#"))
+        assert(markup.includes('id="' + link.slice(1) + '"'), link);
+      else if (!/^(https:|mailto:|tel:)/.test(link))
+        assert(urls.has(link), page + " -> " + link);
     }
+    if (offline) save(dir, route(page), html);
+    else
+      for (const path of [route(page), ...aliases(page)])
+        save(dir, filePath(path), html);
   }
-  if (offline) {
-    const css = dir + "/site.css";
-    writeFileSync(css, readFileSync(css, "utf8").replaceAll("url(/", "url("));
+  for (const key of ["access", "employee-login"]) {
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ERPNext</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${links.employee}"></head><body><a href="${links.employee}">Continue to ERPNext</a></body></html>`;
+    save(dir, key + ".html", html);
+    if (!offline) save(dir, key + "/index.html", html);
   }
-  writePortfolio(dir, offline);
+  const directory = pages.find((p) => p.page === "directory").markup;
+  for (const url of urls) assert(directory.includes('href="' + url + '"'), url);
+  console.log(target + ": " + urls.size + " pages and two ERP redirects");
 }
 await withBuildLock(async () => {
   const stage = mkdtempSync(".build-");
@@ -79,24 +179,16 @@ await withBuildLock(async () => {
     for (const target of targets) await generate(stage, target);
     publish(stage, targets);
     published = true;
-    console.log("Built dist/ and preview/");
   } finally {
-    if (
-      !published &&
-      readdirSync(stage).some((name) => name.startsWith("previous-"))
-    ) {
-      console.error("Rollback incomplete. Previous output retained in", stage);
-    } else {
-      rmSync(stage, { recursive: true, force: true });
-    }
+    if (!published && readdirSync(stage).some((f) => f.startsWith("previous-")))
+      console.error("Inspect backup in " + stage);
+    else rmSync(stage, { recursive: true, force: true });
   }
-
-  // Keep the same output in place for the entire check and ZIP operation.
   if (process.argv.includes("--test") || process.argv.includes("--package")) {
-    const tests = readdirSync("tests")
-      .filter((name) => name.endsWith(".test.mjs"))
-      .map((name) => "tests/" + name);
-    execFileSync(process.execPath, ["--test", ...tests], { stdio: "inherit" });
+    const files = readdirSync("tests")
+      .filter((f) => /\.test\.[cm]js$/.test(f))
+      .map((f) => "tests/" + f);
+    execFileSync(process.execPath, ["--test", ...files], { stdio: "inherit" });
   }
   if (process.argv.includes("--package")) await import("./package.mjs");
 });

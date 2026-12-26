@@ -1,252 +1,193 @@
-@media (max-width: 1050px) {
-  .wrap {
-    width: 90%;
-  }
-  nav {
-    gap: 18px;
-    font-size: 14px;
-  }
-  .stats > div {
-    padding-left: 2%;
-    font-size: 13px;
-  }
-  .stats svg {
-    width: 34px;
-  }
-  .grid {
-    gap: 18px;
-  }
-  .card > div {
-    padding: 16px;
-  }
-  .card h3 {
-    font-size: 20px;
-  }
-}
-@media (max-width: 900px) {
-  .bar {
-    height: 74px;
+@media (max-width: 1120px) {
+  .mast {
     gap: 16px;
   }
-  .brand {
-    flex-basis: 225px;
-  }
-  .bar .contact {
-    margin-left: auto;
-    height: 40px;
-    font-size: 13px;
-    padding: 0 15px;
-  }
-  .mobile {
-    display: block;
-  }
-  nav {
-    display: none;
-  }
-  nav.open {
-    display: block;
-    position: absolute;
-    top: 74px;
-    left: 0;
-    right: 0;
-    background: white;
-    z-index: 5;
-    padding: 10px 5% 22px;
-    max-height: 80vh;
-    overflow: auto;
-  }
-  nav > div {
-    height: auto;
-    min-height: 46px;
-    flex-wrap: wrap;
-  }
-  nav button {
-    padding: 12px;
-  }
-  aside {
-    position: static;
-    width: 100%;
-    box-shadow: none;
-  }
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .split {
-    gap: 26px;
-  }
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 0;
-    padding: 32px 0;
-  }
-  .stats > div:nth-child(n) {
-    width: auto;
-    padding-left: 10%;
-  }
-  .stats > div:nth-child(odd) {
-    border: 0;
-    padding: 0;
-  }
-}
-@media (max-width: 680px) {
-  .wrap {
-    width: 89%;
-  }
-  .hero {
-    background-position: 64% center;
-  }
-  .hero:before,
-  .banner:before {
-    background:
-      linear-gradient(90deg, #021d3ad9, #04254255),
-      linear-gradient(0deg, #031d3a99, transparent);
-  }
-  .cover {
-    height: auto;
-    min-height: 585px;
-    padding: 72px 0 125px;
-  }
-  .hero .label,
-  .banner .label,
-  .label {
-    font-size: 10px;
-  }
-  .label:before {
-    width: 32px;
-  }
-  h1 {
-    font-size: clamp(36px, 10.5vw, 60px);
-    line-height: 1.1;
-    margin: 22px 0;
-  }
-  .hero p,
-  .banner p {
-    font-size: 16px;
-  }
-  .actions {
-    gap: 10px;
-  }
-  .btn {
-    font-size: 13px;
-    gap: 9px;
-    padding: 0 16px;
-    height: 48px;
-  }
-  .controls a {
-    display: none;
-  }
-  .controls button,
-  .round {
-    width: 39px;
-    height: 39px;
-  }
-  .track {
-    width: 86px;
-  }
-  .contours {
-    width: 95%;
-    right: -30%;
-  }
-  .stats > div:nth-child(n) {
-    gap: 10px;
-    font-size: 11px;
-    align-items: flex-start;
-  }
-  .stats b {
-    font-size: 25px;
-  }
-  .stats svg {
-    width: 26px;
-    height: 26px;
-  }
-  .grid,
-  .split,
-  .team {
-    grid-template-columns: 1fr;
-  }
-  .block,
-  .banner {
-    padding: 50px 0;
-  }
-  .row {
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-  .logos img {
-    width: 26%;
-  }
-  .logos img:nth-child(n + 4) {
-    display: none;
-  }
-  blockquote {
-    font-size: 20px;
-  }
-  .team {
-    gap: 22px;
-  }
-  form {
-    padding: 20px;
-  }
-  .link {
+  .mast nav {
+    gap: 16px;
     font-size: 14px;
   }
-  .card img {
-    height: 185px;
+  .browse span {
+    display: none;
   }
-  .bar .contact {
-    gap: 5px;
+  .mast.frame {
+    width: 94%;
   }
-  .bar {
-    gap: 10px;
+  .landing .flex {
+    gap: 12px;
   }
-  .bar .contact {
-    padding-inline: 10px;
+  .landing .go {
+    font-size: 14px;
+  }
+  .toolbar {
+    gap: 16px;
   }
 }
-@media (max-width: 419px) {
-  .brand {
-    flex: 0 0 116px;
-    overflow: hidden;
+@media (max-width: 920px) {
+  .mast nav {
+    display: none;
   }
-  .brand .logo {
-    max-width: none;
-    width: 242px;
+  .mast .go {
+    margin-left: auto;
+  }
+  .mast.frame {
+    width: 88%;
+  }
+  .duo,
+  .casebody,
+  .place,
+  .manifest,
+  .landing,
+  .editorial,
+  .finder,
+  .mapgrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .manifest {
+    gap: 0;
+  }
+  .filters {
+    position: static;
+  }
+  .filters hr,
+  .filters p,
+  .filters .go {
+    display: none;
+  }
+  .landing {
+    padding: 56px 0 20px;
+  }
+  .watershed {
+    margin: auto;
+    width: 100%;
+  }
+  .thirds,
+  .figures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .figures > div + div {
+    padding-left: 0;
+    border: 0;
+  }
+  .mapgrid {
+    gap: 0;
+  }
+  .cartography {
+    grid-row: auto;
+  }
+  .cartography > svg {
+    height: min(100vw, 550px);
+  }
+  .seals {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sketch {
+    max-width: 640px;
+  }
+  .editorial button {
+    padding: 12px 0;
+  }
+  .editorial button h3 {
+    font-size: 21px;
+    margin: 6px 0;
+  }
+}
+@media (max-width: 600px) {
+  .frame {
+    width: 89%;
+  }
+  .mast.frame {
+    min-height: 68px;
+    gap: 10px;
+  }
+  .brand {
+    width: clamp(124px, 41vw, 176px);
+  }
+  .mast .go {
+    font-size: 12px;
+    padding: 11px;
+    gap: 6px;
+  }
+  .mast .go svg {
+    display: none;
+  }
+  .block {
+    padding-block: 42px;
+  }
+  h1,
+  .landing h1 {
+    font-size: clamp(40px, 11vw, 62px);
+    overflow-wrap: anywhere;
+  }
+  .intro {
+    font-size: 17px;
+  }
+  .landing {
+    min-height: 0;
+  }
+  .landing .go {
+    padding: 14px 10px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .landing .plain {
+    padding-inline: 0;
+  }
+  .thirds,
+  .fields,
+  .rolegrid,
+  .directory section > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rolegrid {
+    gap: 0;
+    margin-top: 12px;
+  }
+  .rolegrid button {
+    font-size: 18px;
+  }
+  .results a {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .results .sketch {
+    grid-column: 1/-1;
+  }
+  .switch button {
+    padding: 10px 13px;
+  }
+  .seals {
+    gap: 12px;
+  }
+  .toolbar input[type="search"],
+  .toolbar select {
+    flex-basis: 100%;
+    width: 100%;
+  }
+  .cartography {
+    padding: 36px 15px 15px;
+  }
+  .figures {
+    gap: 22px 12px;
+    font-size: 13px;
+  }
+  .figures b {
+    font-size: 27px;
+  }
+  .diagram {
+    padding: 14px;
+  }
+  .diagram .flex {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .collection article .figures {
+    padding: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  * {
-    transition: none !important;
-  }
-}
-
-.hero .serviceTitle {
-  font-size: clamp(40px, 5vw, 78px);
-}
-@media (min-width: 681px) {
-  .cover {
-    min-height: 640px;
-  }
-  .cover:has(.serviceTitle) {
-    padding-bottom: 80px;
-  }
-}
-@media (max-width: 400px) {
-  .hero .btn {
-    padding: 0 12px;
-    gap: 6px;
-    font-size: 12px;
-  }
-  .hero .actions {
-    gap: 8px;
-  }
-  .stats > div:nth-child(n) {
-    gap: 7px;
-  }
-  .stats b {
-    font-size: 22px;
+  .pulse {
+    animation: none;
   }
 }

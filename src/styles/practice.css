@@ -1,0 +1,357 @@
+.landing {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 42% 58%;
+  min-height: 540px;
+  padding-block: 44px;
+}
+.landing h1 {
+  font-size: clamp(58px, 6.4vw, 105px);
+}
+.watershed {
+  aspect-ratio: 1.35;
+  width: 112%;
+  margin-left: -4%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 10%,
+    black 96%,
+    transparent
+  );
+}
+blockquote {
+  max-width: 880px;
+  text-align: center;
+  margin: 58px auto;
+  font:
+    400 clamp(26px, 2.4vw, 44px)/1.35 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+cite {
+  display: block;
+  font:
+    550 14px Inter,
+    sans-serif;
+  margin-top: 22px;
+  color: var(--blue);
+  letter-spacing: 0;
+}
+.seals {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 28px;
+}
+.seals .art {
+  height: 65px;
+}
+.manifest {
+  grid-template-columns: 1.2fr 1fr;
+}
+.place {
+  margin-top: 42px;
+  padding-top: 52px;
+  border-top: 1px solid var(--line);
+}
+.place .choice {
+  font-size: 20px;
+}
+.leaders {
+  margin-top: 40px;
+}
+.portrait,
+.initials {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-size: cover;
+  display: grid;
+  place-items: center;
+  font:
+    italic 32px Georgia,
+    serif;
+  background-color: #134663;
+  color: #a3e6ed;
+  margin-bottom: 20px;
+}
+.ruled {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.ruled h3 {
+  margin-top: 24px;
+}
+.finder {
+  display: grid;
+  grid-template-columns: minmax(240px, 27%) 1fr;
+  align-items: start;
+  gap: 5%;
+  margin-top: 48px;
+}
+.filters {
+  background: var(--mist);
+  padding: 28px;
+  position: sticky;
+  top: 24px;
+}
+.filters label {
+  display: block;
+  margin-bottom: 22px;
+}
+.filters hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 26px 0;
+}
+.filters p {
+  margin-bottom: 0;
+}
+.results a {
+  display: grid;
+  grid-template-columns: 32% 1fr 28px;
+  align-items: center;
+  gap: 5%;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+.results h2,
+.note h2 {
+  font-size: clamp(27px, 2.35vw, 38px);
+  margin: 15px 0;
+}
+.results p {
+  font-size: 14px;
+}
+.question h2 {
+  font:
+    400 clamp(32px, 3.4vw, 58px)/1.13 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.chips {
+  margin: 26px 0 55px;
+}
+.chips span {
+  border-radius: 24px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.watershed {
+  position: relative;
+  mask-image: none;
+}
+.basinart {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 10%,
+    black 96%,
+    transparent
+  );
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 0 0 6px #ffffff7a;
+}
+.pin span {
+  display: none;
+  position: absolute;
+  bottom: 42px;
+  background: var(--navy);
+  padding: 6px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+.pin:hover,
+.pin:focus-visible {
+  color: white;
+  background: var(--blue);
+  z-index: 1;
+}
+.pin:is(:hover, :focus-visible) span {
+  display: block;
+}
+.waterline {
+  position: relative;
+  display: block;
+  padding: 56px 0;
+  isolation: isolate;
+}
+.waterline .art {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 50% 65%;
+  mask-image: linear-gradient(90deg, transparent, #0002 34%, black);
+  z-index: -1;
+}
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 44px;
+}
+.directory .thumbnails a {
+  display: block;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+.thumbnails h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px;
+  font-size: 22px;
+}
+@media (max-width: 680px) {
+  .thumbnails {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .thumbnails h3 {
+    font-size: 15px;
+    margin: 8px 0;
+  }
+  .directory .thumbnails a {
+    padding: 6px;
+  }
+  .pin:is(:hover, :focus-visible) span {
+    display: none;
+  }
+  .waterline h2 {
+    max-width: 8em;
+  }
+}
+
+.team-directory {
+  background: var(--mist);
+  scroll-margin-top: 12px;
+}
+.team-directory .block > p {
+  max-width: 62ch;
+}
+.people-controls {
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+.people-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: white;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  width: min(100%, 340px);
+}
+.people-search input[type="search"] {
+  margin: 0;
+  border: 0;
+  padding: 12px 0;
+  flex: 1;
+  width: 0;
+}
+.people-search:focus-within {
+  outline: 2px solid var(--blue);
+}
+.people-search input:focus-visible {
+  outline: none;
+}
+.people-count {
+  font-size: 14px;
+  color: var(--text);
+  margin: 20px 0 14px;
+}
+.people-count button,
+.profile-link {
+  color: var(--blue);
+  font-weight: 600;
+}
+.people-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.person-card {
+  display: flex;
+  align-items: center;
+  background: white;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  min-height: 132px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+a.person-card:hover {
+  border-color: var(--blue);
+  box-shadow: 0 7px 22px #09395c0e;
+}
+.person-card h3 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.person-card p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 5px 0;
+}
+.monogram,
+.person-photo {
+  width: 66px;
+  height: 66px;
+  flex: none;
+  border-radius: 50%;
+  background-size: cover;
+}
+.monogram {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(155deg, #e9f9ff, #d5eef1);
+  font:
+    500 21px Manrope,
+    sans-serif;
+  color: #125c76;
+}
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  margin-top: 8px;
+}
+@media (max-width: 600px) {
+  .person-card {
+    padding: 16px;
+    min-height: 110px;
+  }
+  .people-search {
+    width: 100%;
+  }
+  .monogram,
+  .person-photo {
+    width: 54px;
+    height: 54px;
+  }
+}

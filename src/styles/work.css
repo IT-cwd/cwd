@@ -1,0 +1,237 @@
+.toolbar,
+.datum {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  padding: 22px 0;
+  margin: 12px 0 32px;
+}
+.toolbar input[type="search"] {
+  flex: 1;
+  min-width: min(240px, 100%);
+}
+.toolbar label,
+.toolbar button {
+  white-space: nowrap;
+}
+.mapgrid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: auto 1fr;
+  align-items: stretch;
+}
+.cartography {
+  grid-row: span 2;
+  position: relative;
+  background-color: #f0f7f9;
+  background-image: radial-gradient(#cadae0 1px, transparent 1px);
+  background-size: 18px 18px;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+}
+.cartography svg {
+  max-height: 630px;
+  width: 100%;
+  overflow: visible;
+}
+.cartography > svg {
+  overflow: hidden;
+}
+.cartography g {
+  cursor: pointer;
+}
+.cartography g:hover circle {
+  fill: #008cab;
+}
+.maptoggle,
+.offmap {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  background: white;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 14px;
+}
+.maptoggle svg {
+  width: 20px;
+  margin-right: 6px;
+}
+.cartography small {
+  letter-spacing: 0.06em;
+  font-size: 10px;
+}
+.pulse {
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+.selection,
+.scrolllist {
+  padding: clamp(22px, 3.3vw, 55px);
+}
+.selection h2 {
+  font-size: clamp(28px, 2.6vw, 44px);
+  margin-bottom: 15px;
+}
+.scrolllist {
+  overflow: auto;
+  max-height: 340px;
+  background: var(--mist);
+  padding-block: 10px;
+}
+.scrolllist .choice {
+  font-size: 17px;
+}
+.scrolllist .choice:first-child {
+  border: 0;
+}
+.tile small {
+  display: block;
+  margin-top: 18px;
+}
+.archive {
+  margin-top: 46px;
+}
+.study h1 {
+  font-size: clamp(40px, 4.1vw, 72px);
+}
+.location {
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+.drawing {
+  display: block;
+  width: 100%;
+  position: relative;
+  cursor: zoom-in;
+  background: var(--mist);
+  padding: 14px;
+}
+.drawing .art {
+  height: clamp(295px, 32vw, 520px);
+}
+.drawing svg {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  border-radius: 50%;
+  background: white;
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+}
+figcaption {
+  font-size: 13px;
+  margin-top: 14px;
+}
+.lightbox {
+  width: 94vw;
+  padding: 20px;
+}
+.lightbox .line {
+  margin-bottom: 12px;
+}
+.pan {
+  overflow: auto;
+  height: 76vh;
+}
+.pan .art {
+  height: 100%;
+}
+.casebody {
+  align-items: start;
+}
+.casebody h2 {
+  font:
+    400 clamp(30px, 3vw, 49px)/1.14 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+ol {
+  list-style: none;
+  padding: 0;
+}
+li {
+  display: flex;
+  gap: 16px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+li small {
+  padding-top: 4px;
+}
+.diagram {
+  padding: 26px;
+  background-image: radial-gradient(#244967 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.diagram svg {
+  width: 100%;
+}
+.diagram button[aria-pressed="false"] {
+  text-decoration: line-through;
+  opacity: 0.62;
+}
+.diagram .flex {
+  font-size: 14px;
+  justify-content: center;
+}
+.datum {
+  margin: 0;
+  justify-content: space-between;
+  border-bottom: 0;
+}
+.datum b {
+  color: var(--blue);
+  font-size: 22px;
+}
+.collection article {
+  padding-top: 38px;
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.collection article .figures {
+  padding: 26px;
+  background: var(--mist);
+  margin-top: 24px;
+}
+@media print {
+  header,
+  footer,
+  .collection > .line,
+  .collection .go,
+  .drawing svg {
+    display: none;
+  }
+  .collection {
+    padding: 0;
+  }
+  .collection article {
+    break-inside: avoid;
+    break-after: page;
+  }
+  .collection article:last-child {
+    break-after: auto;
+  }
+  .art {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .collection article .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+  .collection h2 {
+    font-size: 26px;
+  }
+  .collection p {
+    font-size: 14px;
+  }
+}

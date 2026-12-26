@@ -1,0 +1,86 @@
+{
+  "storm": [
+    [
+      "Where does runoff collect?",
+      "We trace surface flow from high ground to drains and natural depressions, then locate places where water can be held back."
+    ],
+    [
+      "Which crossings restrict flow?",
+      "A model of the channel and its crossings shows where a culvert or bridge raises upstream water levels."
+    ],
+    [
+      "What should the city build first?",
+      "We compare drainage improvements with storage and wetland options, then group the work into construction packages."
+    ]
+  ],
+  "supply": [
+    [
+      "How much water will a scheme need?",
+      "Design populations and demand estimates establish the required flow at each supply point."
+    ],
+    [
+      "Where is pumping necessary?",
+      "We compare terrain levels with energy losses along alternative pipe routes to identify sections that can operate by gravity."
+    ],
+    [
+      "Will the last tank fill?",
+      "Hydraulic simulations check flow and pressure at delivery points across the network."
+    ]
+  ],
+  "flood": [
+    [
+      "Which assets are exposed?",
+      "We compare modelled water levels with platform and road levels to identify vulnerable assets."
+    ],
+    [
+      "How fast would a flood arrive?",
+      "Breach scenarios show the expected sequence of inundation downstream and inform emergency planning."
+    ],
+    [
+      "Where should development be limited?",
+      "We map flood extents for different design events to support land-use decisions along rivers."
+    ]
+  ],
+  "site": [
+    [
+      "How should a site drain?",
+      "We use survey levels and downstream outfalls to coordinate road grades and drainage routes."
+    ],
+    [
+      "Where do networks cross?",
+      "Shared plans reveal conflicts between water lines, sewers, drains and roads before excavation."
+    ],
+    [
+      "What does the contractor need?",
+      "Coordinated layouts, sections, invert levels and quantities translate the design into construction information."
+    ]
+  ],
+  "reuse": [
+    [
+      "How reliable is a groundwater source?",
+      "We assess borewell yields and seasonal water demand together with the catchment’s recharge potential."
+    ],
+    [
+      "Where can rainfall replenish an aquifer?",
+      "Terrain, runoff and subsurface conditions guide the location of recharge structures."
+    ],
+    [
+      "Can treated water replace freshwater?",
+      "We compare available treated flows with process demand, storage and conveyance needs."
+    ]
+  ],
+  "lakes": [
+    [
+      "What connects upstream and downstream reaches?",
+      "We trace tributaries and channel constraints to understand how changes in one reach affect the next."
+    ],
+    [
+      "Why is lake storage changing?",
+      "Bathymetry and catchment studies help distinguish sediment accumulation from changes in inflow."
+    ],
+    [
+      "Which inflows need attention?",
+      "We examine pollutant loads and seasonal flows to compare treatment and restoration options."
+    ]
+  ]
+}
