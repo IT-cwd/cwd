@@ -1,32 +1,58 @@
 {
   "hero": {
-    "label": "Clear Water Dynamics",
-    "firstLine": "Engineering the",
-    "secondLine": "journey of",
-    "highlight": "water.",
-    "description": "We survey, model and design water infrastructure for cities, industries and communities across four continents.",
-    "photo": "cwd-water"
+    "label": "Water infrastructure consultancy",
+    "first": "Engineering",
+    "second": "Every Drop.",
+    "description": "Clear Water Dynamics brings surveyors, hydraulic modellers and design engineers together to plan water systems for cities and industries.",
+    "points": [
+      [
+        "flood",
+        23,
+        27
+      ],
+      [
+        "storm",
+        80,
+        38
+      ],
+      [
+        "supply",
+        26,
+        71
+      ],
+      [
+        "lakes",
+        63,
+        61
+      ],
+      [
+        "site",
+        62,
+        32
+      ],
+      [
+        "reuse",
+        47,
+        74
+      ]
+    ]
   },
   "stats": [
     {
-      "icon": "FolderCheck",
       "value": "125+",
       "label": "Projects delivered"
     },
     {
-      "icon": "Globe2",
       "value": "4",
       "label": "Continents"
     },
     {
-      "icon": "Layers",
       "value": "6",
       "label": "Engineering verticals"
     },
     {
-      "icon": "Users",
-      "value": "13.9 lakh",
-      "label": "People in supply designs"
+      "value": "2,900 km",
+      "label": "Pipes modelled in Karnataka"
     }
   ],
   "steps": [
@@ -45,5 +71,37 @@
       "title": "Design and delivery",
       "text": "We compare options, from culverts to wetlands, before preparing detailed project reports, quantities, cost estimates and construction drawings."
     }
+  ],
+  "verticals": [
+    [
+      "Geospatial",
+      "Drone surveys, LiDAR and GIS mapping reveal the terrain that controls runoff.",
+      "storm"
+    ],
+    [
+      "Urban",
+      "We plan roads, drains and utilities together as cities and townships grow.",
+      "site"
+    ],
+    [
+      "AquaSure",
+      "We size pumping stations, storage tanks and distribution lines to meet future demand.",
+      "supply"
+    ],
+    [
+      "FloodTech",
+      "We simulate floods and dam failures to guide protection works and emergency plans.",
+      "flood"
+    ],
+    [
+      "Digital Water Analytics",
+      "Sensor data and hydraulic models help operators track changing water levels and respond to floods.",
+      "early-warning"
+    ],
+    [
+      "CSR",
+      "Rainwater harvesting, aquifer recharge and lake restoration help communities retain water locally.",
+      "lakes"
+    ]
   ]
 }

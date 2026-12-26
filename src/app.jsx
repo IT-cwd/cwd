@@ -1,44 +1,51 @@
-import { CustomerPortal } from "./pages/CustomerPortal";
+import { Shell, Directory, Marker } from "./components/core";
 import { Careers } from "./pages/Careers";
-import { Blog } from "./pages/Blog";
-import { SolutionPages } from "./pages/SolutionPages";
-import { ProjectPages } from "./pages/ProjectPages";
-import { Home } from "./pages/Home";
-import { About } from "./pages/About";
 import { Contact } from "./pages/Contact";
-
-import { Button } from "./components/Button";
-import { Header } from "./components/Header";
-import { Footer } from "./components/Footer";
-
-const pageComponents = {
-  "": Home,
-  about: About,
-  solutions: SolutionPages,
-  projects: ProjectPages,
-  blog: Blog,
+import { Portal } from "./pages/Portal";
+import { Insights } from "./pages/Insights";
+import { Note } from "./pages/Note";
+import { Home } from "./pages/Home";
+import { Company } from "./pages/Company";
+import { Solutions } from "./pages/Solutions";
+import { Service } from "./pages/Service";
+import { Projects } from "./pages/Projects";
+import { Study } from "./pages/Study";
+import { Networks } from "./pages/Networks";
+import { Collection } from "./pages/Collection";
+function Pages() {
+  return (
+    <section className="frame block">
+      <Marker>Site directory</Marker>
+      <h1>
+        All <em>pages.</em>
+      </h1>
+      <Directory visual />
+    </section>
+  );
+}
+const screens = {
+  index: Home,
+  company: Company,
+  solutions: Solutions,
+  solution: Service,
+  projects: Projects,
+  project: Study,
   careers: Careers,
   contact: Contact,
-  "customer-portal": CustomerPortal,
+  portal: Portal,
+  insights: Insights,
+  insight: Note,
+  networks: Networks,
+  presentation: Collection,
+  brochure: Collection,
+  directory: Pages,
 };
-export function App({ path }) {
-  const [page, id] = path.split("/");
-  const Page = pageComponents[page];
+export function App({ page }) {
+  const [group, ...rest] = page.split("-");
+  const Screen = screens[group];
   return (
-    <>
-      <Header page={page} />
-      <main>
-        <Page id={id} />
-      </main>
-      {page !== "contact" && (
-        <div className="cta">
-          <div className="wrap row">
-            <h2>Discuss your water challenge</h2>
-            <Button to="/contact/">Contact Us</Button>
-          </div>
-        </div>
-      )}
-      <Footer />
-    </>
+    <Shell page={page}>
+      <Screen id={rest.join("-")} print={group === "brochure"} />
+    </Shell>
   );
 }

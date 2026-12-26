@@ -1,21 +1,24 @@
 [
   {
     "name": "Shyam Prasad, PE",
-    "role": "Founder",
+    "role": "Founder & Director",
     "bio": "A US-licensed Professional Engineer with 25 years in water resources, specialising in hydraulic modelling and flood mitigation. His work includes World Bank and ADB projects.",
-    "photo": "/img/team/founder.jpg"
+    "photo": "/img/team/founder.jpg",
+    "linkedin": "https://in.linkedin.com/in/shyamprasad"
   },
   {
     "name": "Rajeshwar Rangaswamy",
     "role": "Chief Executive Officer",
     "bio": "Leads water management and water technology projects, drawing on a decade of experience as a chief executive in the water sector.",
-    "photo": ""
+    "photo": "",
+    "linkedin": "https://in.linkedin.com/in/rajeshwar-rangaswamy-975a021a2"
   },
   {
-    "name": "Dr. Veethahavya",
+    "name": "Dr. Veethahavya Kootanoor Sheshadrivasan",
     "role": "Technical Head",
     "bio": "A hydrologist and hydrogeologist specialising in numerical modelling of groundwater and surface water.",
-    "photo": ""
+    "photo": "",
+    "linkedin": "https://in.linkedin.com/in/veethahavya"
   },
   {
     "name": "Amarnath C R",

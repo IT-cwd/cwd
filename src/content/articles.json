@@ -8,7 +8,10 @@
       "For a 24-hour design storm, our engineers divide rainfall into 15-minute blocks. We route the runoff through subcatchments and drains, tracking where peaks from different neighbourhoods coincide.",
       "That timing helps distinguish a pipe that is too small from a downstream bottleneck. It also shows where temporary storage could reduce peak flows before they reach a vulnerable junction."
     ],
-    "project": "six-cities"
+    "project": "six-cities",
+    "scene": "rainfall",
+    "category": "Hydrology",
+    "heading": "Finding the peak flow"
   },
   {
     "slug": "models",
@@ -19,7 +22,10 @@
       "In our six-city programme, survey teams recorded drain levels, inlets and crossings. Engineers used terrain data to trace catchments and connected the surface to the pipe network in PCSWMM.",
       "An independent HEC-RAS 2D run provides a second check. Where the maps disagree, engineers can revisit terrain, crossings and boundary conditions before recommending works."
     ],
-    "project": "six-cities"
+    "project": "six-cities",
+    "scene": "storm",
+    "category": "Flood modelling",
+    "heading": "Checking the model against the terrain"
   },
   {
     "slug": "supply",
@@ -30,6 +36,9 @@
       "Engineers represent the source, pumps, pipes and tanks as a connected hydraulic network. The model accounts for the lift to higher ground and pressure lost along each pipe.",
       "Our Karnataka portfolio includes nine multi-village schemes and three towns. Explore their drawings to see how pumping mains connect to gravity feeders and local distribution networks."
     ],
-    "project": "karnataka-supply"
+    "project": "karnataka-supply",
+    "scene": "supply",
+    "category": "Drinking water",
+    "heading": "Accounting for elevation and pressure"
   }
 ]
