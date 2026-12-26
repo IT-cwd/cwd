@@ -1,0 +1,70 @@
+.bar {
+  height: 88px;
+}
+.brand {
+  display: block;
+  flex: 0 1 250px;
+  min-width: 0;
+}
+.logo {
+  width: 100%;
+  height: auto;
+}
+.bar nav,
+.bar .contact {
+  flex-shrink: 0;
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .bar nav {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .bar.wrap {
+    width: 94%;
+    gap: 14px;
+  }
+}
+nav {
+  gap: clamp(20px, 2.65vw, 48px);
+  font-size: 15px;
+  font-weight: 550;
+}
+nav > div {
+  position: relative;
+  gap: 5px;
+  height: 50px;
+}
+nav a:hover,
+nav .active,
+.blue,
+.link:hover,
+aside a:hover {
+  color: var(--blue);
+}
+nav .active:after {
+  content: "";
+  height: 2px;
+  background: var(--blue);
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+}
+aside {
+  position: absolute;
+  top: 100%;
+  background: white;
+  color: var(--navy);
+  padding: 12px;
+  box-shadow: 0 14px 45px #02143326;
+  border-radius: 8px;
+  z-index: 5;
+  width: 260px;
+}
+aside a {
+  display: block;
+  padding: 9px 12px;
+}
+.mobile {
+  display: none;
+}

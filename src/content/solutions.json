@@ -1,0 +1,108 @@
+{
+  "services": [
+    {
+      "key": "storm",
+      "name": "Stormwater management",
+      "pic": "river-basin",
+      "copy": "We survey city drains and model how rainfall moves through streets, pipes and open channels. The results guide drainage master plans and help cities prioritise construction.",
+      "uses": [
+        "Surface water solutions",
+        "Hydrology and hydraulic design",
+        "Urban drainage master plans"
+      ]
+    },
+    {
+      "key": "supply",
+      "name": "Drinking water supply",
+      "pic": "water-treatment",
+      "copy": "We design pumping mains, gravity feeders and town distribution systems. Hydraulic models check whether water reaches each tank at the required flow and pressure.",
+      "uses": [
+        "Demand assessment",
+        "Pipeline and pumping design",
+        "Distribution modelling"
+      ]
+    },
+    {
+      "key": "flood",
+      "name": "Flood resilience",
+      "pic": "dam",
+      "copy": "We map how deep floodwater gets, when it arrives and how long it stays. These findings inform early warning systems, site levels and protection works.",
+      "uses": [
+        "Flood risk mitigation",
+        "Dam break analysis",
+        "Floodplain zoning"
+      ]
+    },
+    {
+      "key": "site",
+      "name": "Townships and sites",
+      "pic": "township-roads",
+      "copy": "We coordinate roads, drainage, water supply and sewerage from the first site survey to construction drawings. Each network fits the same terrain and development plan.",
+      "uses": [
+        "Infrastructure planning",
+        "Utility coordination",
+        "Construction drawings"
+      ]
+    },
+    {
+      "key": "reuse",
+      "name": "Reuse and groundwater",
+      "pic": "water-reuse",
+      "copy": "We assess aquifer recharge, borewell yields and treated wastewater as parts of a single water balance. This helps industries and developers plan for seasonal shortages.",
+      "uses": [
+        "Hydrogeology",
+        "Groundwater rejuvenation",
+        "Industrial water reuse"
+      ]
+    },
+    {
+      "key": "lakes",
+      "name": "Lakes and rivers",
+      "pic": "lake",
+      "copy": "We study catchment runoff, sediment and water quality to identify how lakes and rivers can recover. Designs address inflows, storage, channel capacity and downstream needs.",
+      "uses": [
+        "River rejuvenation",
+        "Lake restoration",
+        "Water quality modelling"
+      ]
+    }
+  ],
+  "sectors": {
+    "Pharmaceutical industry": [
+      "supply",
+      "reuse",
+      "flood"
+    ],
+    "Leather processing": [
+      "reuse",
+      "supply"
+    ],
+    "Textile industry": [
+      "reuse",
+      "supply",
+      "storm"
+    ],
+    "Power generation": [
+      "flood",
+      "reuse",
+      "storm"
+    ],
+    "Real estate": [
+      "site",
+      "storm",
+      "reuse",
+      "lakes"
+    ],
+    "Government and municipal": [
+      "storm",
+      "supply",
+      "flood",
+      "lakes"
+    ],
+    "Other industries": [
+      "site",
+      "reuse",
+      "flood"
+    ]
+  }
+}

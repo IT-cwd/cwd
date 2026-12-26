@@ -1,0 +1,49 @@
+{
+  "hero": {
+    "label": "Clear Water Dynamics",
+    "firstLine": "Engineering the",
+    "secondLine": "journey of",
+    "highlight": "water.",
+    "description": "We survey, model and design water infrastructure for cities, industries and communities across four continents.",
+    "photo": "cwd-water"
+  },
+  "stats": [
+    {
+      "icon": "FolderCheck",
+      "value": "125+",
+      "label": "Projects delivered"
+    },
+    {
+      "icon": "Globe2",
+      "value": "4",
+      "label": "Continents"
+    },
+    {
+      "icon": "Layers",
+      "value": "6",
+      "label": "Engineering verticals"
+    },
+    {
+      "icon": "Users",
+      "value": "13.9 lakh",
+      "label": "People in supply designs"
+    }
+  ],
+  "steps": [
+    {
+      "number": "01",
+      "title": "Survey and GIS",
+      "text": "We record levels, drains, outfalls and structures using DGPS, drone LiDAR and bathymetry, then organise the survey in a shared GIS database."
+    },
+    {
+      "number": "02",
+      "title": "Hydraulic modelling",
+      "text": "We turn rainfall records into design storms and test flood depths and flow paths using PCSWMM and HEC-RAS. For water networks we use EPANET and WaterGEMS."
+    },
+    {
+      "number": "03",
+      "title": "Design and delivery",
+      "text": "We compare options, from culverts to wetlands, before preparing detailed project reports, quantities, cost estimates and construction drawings."
+    }
+  ]
+}

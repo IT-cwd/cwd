@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CWD integrated water management portfolio: presentation</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* viewer */
+html,body{height:100%;margin:0}
+body{background:#06173A;overflow:hidden}
+.v-track{display:flex;height:calc(100% - 54px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none;--k:.5}
+.v-track::-webkit-scrollbar{display:none}
+.v-fr{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.v-fit{flex:none;position:relative;width:calc(1920px*var(--k));height:calc(1080px*var(--k));overflow:hidden;border-radius:6px;box-shadow:0 14px 44px rgba(0,0,0,.45);background:#fff}
+.v-fit>section{position:absolute;left:0;top:0;transform:scale(var(--k));transform-origin:0 0}
+.v-cap{display:none;font:500 13px/1.3 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#D9E8F7;width:calc(1920px*var(--k));text-align:left}
+.v-cap b{color:#9ED8F5;font-weight:600;margin-right:6px}
+.v-bar{height:54px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0A2463;color:#fff;font:500 14px/1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;position:relative}
+.v-bar i{position:absolute;left:0;top:0;height:3px;background:#009BDE;width:0;transition:width .25s}
+.v-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#D9E8F7}
+.v-name b{color:#fff;font-weight:600}
+.v-bar button{font:inherit;color:#fff;background:transparent;border:1.5px solid rgba(158,216,245,.55);border-radius:8px;height:36px;min-width:40px;padding:0 12px;cursor:pointer}
+.v-bar button:hover{border-color:#fff;background:rgba(158,216,245,.14)}
+.v-bar button:focus-visible{outline:2px solid #FFD23F;outline-offset:2px}
+.v-bar button[disabled]{opacity:.35;cursor:default}
+.v-count{min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+body.grid{overflow:auto}
+body.grid .v-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px 18px;padding:20px;height:auto;min-height:calc(100% - 54px);box-sizing:border-box;overflow:visible;scroll-snap-type:none;align-content:start}
+body.grid .v-fr{height:auto;cursor:pointer;align-items:flex-start}
+body.grid .v-fit{box-shadow:0 4px 16px rgba(0,0,0,.4);border-radius:4px}
+body.grid .v-fr:hover .v-fit,body.grid .v-fr:focus-visible .v-fit{outline:3px solid #FFD23F}
+body.grid .v-cap{display:block}
+body.grid .v-bar{position:sticky;bottom:0}
+@media (max-width:640px){.v-name{display:none}.v-bar{justify-content:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+ @page{size:1280px 720px;margin:0}
+ html,body{height:auto;background:#fff;overflow:visible}
+ .v-bar{display:none}
+ .v-track,body.grid .v-track{display:block;height:auto;overflow:visible;padding:0;--k:.666667!important}
+ .v-fr,body.grid .v-fr{display:block;height:720px;break-after:page;page-break-after:always}
+ .v-fit{box-shadow:none!important;border-radius:0!important} .v-cap{display:none!important}
+}
+/* what the slide format provides: a fixed 1920 x 1080 canvas, no default margins on text, boxes that hold their pinned children */
+.v-fit>section{width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:block}
+:where(.v-fit) :where(h1,h2,h3,p,ul,ol){margin:0}
+:where(.v-fit h1){font-size:96px;font-weight:600}:where(.v-fit h2){font-size:64px;font-weight:600}:where(.v-fit h3){font-size:44px;font-weight:600}:where(.v-fit p){font-size:32px}
+:where(.v-fit div){position:relative}
+x-shape{display:block}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 27%,60% 27%,60% 0,100% 50%,60% 100%,60% 73%,0 73%)}
+/* the deck's own theme */
+/* CWD Blue: the shared Clear Water Dynamics deck theme. Navy #0A2463, royal blue #033EA2, cyan #009BDE, white. */
+body { font-family: 'Carlito', Arial, sans-serif; color: #0B1A28; }
+section { counter-increment: page; }
+
+/* frames */
+.s { background: #FFFFFF; padding: 60px 86px 0 86px; color: #0B1A28; }
+.s-dark { background: #0A2463; padding: 60px 86px 0 86px; color: #FFFFFF; }
+.logo { position: absolute; right: 86px; top: 58px; width: 209px; height: 95px; object-fit: contain; }
+.title { width: 1483px; height: 199px; font-size: 56px; line-height: 64px; font-weight: 700; color: #0B1A28; }
+.title-d { width: 1483px; height: 199px; font-size: 56px; line-height: 64px; font-weight: 700; color: #FFFFFF; }
+.foot { position: absolute; left: 86px; bottom: 36px; width: 1200px; font-size: 24px; line-height: 30px; color: #5E7080; }
+.foot-d { position: absolute; left: 86px; bottom: 36px; width: 1200px; font-size: 24px; line-height: 30px; color: #9ED8F5; }
+.pg { position: absolute; right: 86px; bottom: 36px; width: 120px; font-size: 24px; line-height: 30px; text-align: right; color: #5E7080; }
+.pg-d { position: absolute; right: 86px; bottom: 36px; width: 120px; font-size: 24px; line-height: 30px; text-align: right; color: #9ED8F5; }
+.pg::after { content: counter(page); }
+.pg-d::after { content: counter(page); }
+
+/* shared text and blocks */
+.meta { font-size: 24px; line-height: 30px; color: #5E7080; }
+.eyebrow { font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: 3px; color: #006FA8; }
+.live { font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: 3px; color: #B4530A; }
+.bul { font-size: 28px; line-height: 35px; color: #0B1A28; padding-left: 30px; }
+.bul li { margin-bottom: 14px; }
+.tight li { margin-bottom: 8px; }
+.panel { background: #EEF4FB; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.cap { font-size: 24px; line-height: 30px; color: #5E7080; margin-top: 12px; }
+.stat { background: #EEF4FB; border-radius: 12px; padding: 18px 26px; box-sizing: border-box; }
+.num { font-size: 44px; line-height: 52px; font-weight: 700; color: #033EA2; }
+.lab { font-size: 24px; line-height: 30px; color: #5E7080; margin-top: 4px; }
+.callout { background: #EEF4FB; border-radius: 12px; padding: 24px 28px; box-sizing: border-box; }
+.callout-text { font-size: 28px; line-height: 35px; color: #0B1A28; margin-top: 8px; }
+
+/* cover */
+.cover { background: #0A2463; padding: 0; color: #FFFFFF; }
+.cover-panel { position: absolute; left: 0; top: 0; width: 1090px; height: 1080px; background: #0A2463; padding: 76px 86px 70px 86px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
+.cover-logo { width: 300px; height: 137px; object-fit: contain; }
+.cover-kicker { font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: 3px; color: #9ED8F5; margin-top: 44px; }
+.cover-title { font-size: 96px; line-height: 104px; font-weight: 700; color: #FFFFFF; margin-top: 14px; }
+.cover-sub { font-size: 34px; line-height: 43px; color: #9ED8F5; margin-top: 24px; }
+.cover-stats { display: flex; gap: 30px; margin-top: 44px; }
+.cover-stat { width: 286px; background: #033EA2; border-radius: 12px; padding: 16px 24px; box-sizing: border-box; }
+.cover-num { font-size: 60px; line-height: 68px; font-weight: 700; color: #FFFFFF; }
+.cover-lab { font-size: 24px; line-height: 30px; color: #9ED8F5; margin-top: 4px; }
+.cover-contact { font-size: 24px; line-height: 32px; color: #9ED8F5; }
+.cg-a1 { position: absolute; left: 1090px; top: 0; width: 480px; height: 430px; object-fit: cover; }
+.cg-a2 { position: absolute; left: 1090px; top: 440px; width: 480px; height: 310px; object-fit: cover; }
+.cg-a3 { position: absolute; left: 1090px; top: 760px; width: 480px; height: 320px; object-fit: cover; }
+.cg-b1 { position: absolute; left: 1580px; top: 0; width: 340px; height: 300px; object-fit: cover; }
+.cg-b2 { position: absolute; left: 1580px; top: 310px; width: 340px; height: 380px; object-fit: cover; }
+.cg-b3 { position: absolute; left: 1580px; top: 700px; width: 340px; height: 380px; object-fit: cover; }
+.cover-band { position: absolute; left: 1090px; top: 950px; width: 830px; height: 130px; background: rgba(10,36,99,0.9); padding: 0 44px; box-sizing: border-box; display: flex; align-items: center; }
+.cover-tag { font-size: 40px; line-height: 50px; font-weight: 700; color: #FFFFFF; }
+
+/* the journey of water */
+.wj-row { display: flex; gap: 8px; align-items: center; }
+.wj { width: 250px; height: 330px; background: #0F2F78; border-radius: 12px; padding: 22px 22px; box-sizing: border-box; }
+.wj-no { font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: 3px; color: #9ED8F5; }
+.wj-h { font-size: 32px; line-height: 38px; font-weight: 700; color: #FFFFFF; margin-top: 10px; height: 76px; }
+.wj-p { font-size: 24px; line-height: 30px; color: #DCE6F1; margin-top: 10px; height: 90px; }
+.wj-n { font-size: 24px; line-height: 30px; font-weight: 700; color: #9ED8F5; margin-top: 14px; }
+.jways { display: flex; gap: 36px; margin-top: 34px; }
+.jusual { width: 640px; border: 2px dashed #7A8FB5; border-radius: 12px; padding: 22px 28px; box-sizing: border-box; }
+.jcwd { width: 1072px; border: 2px solid #9ED8F5; background: #0F2F78; border-radius: 12px; padding: 22px 28px; box-sizing: border-box; }
+.jway-label { font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: 3px; color: #9ED8F5; }
+.jway-h { font-size: 30px; line-height: 38px; font-weight: 700; color: #FFFFFF; margin-top: 8px; }
+.jway-p { font-size: 26px; line-height: 33px; color: #DCE6F1; margin-top: 10px; }
+
+/* the twelve projects */
+.sl-grid { display: grid; grid-template-columns: 410px 410px 410px 410px; gap: 20px 36px; }
+.sl { background: #EEF4FB; border-radius: 12px; height: 216px; padding: 18px 24px; box-sizing: border-box; }
+.sl-live { background: #033EA2; border-radius: 12px; height: 216px; padding: 18px 24px; box-sizing: border-box; }
+.sl-id { font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: 2px; color: #006FA8; }
+.sl-h { font-size: 30px; line-height: 36px; font-weight: 700; color: #0B1A28; margin-top: 8px; }
+.sl-n { font-size: 24px; line-height: 30px; color: #5E7080; margin-top: 8px; }
+.sl-live .sl-id { color: #9ED8F5; }
+.sl-live .sl-h { color: #FFFFFF; }
+.sl-live .sl-n { color: #DCE6F1; }
+
+/* project slides */
+.proj { display: flex; gap: 62px; }
+.proj-text { width: 864px; height: 648px; display: flex; flex-direction: column; justify-content: space-between; }
+.proj-bul { margin-top: 26px; }
+.proj-pic { width: 821px; }
+.proj-panel { width: 821px; height: 648px; }
+.proj-img { width: 793px; height: 620px; object-fit: contain; }
+.stats3 { display: flex; gap: 22px; }
+.stat3 { width: 273px; }
+.impact { font-size: 28px; line-height: 35px; color: #0A2463; font-weight: 700; margin-top: 12px; }
+
+/* six cities */
+.sc { display: flex; gap: 50px; }
+.sc-left { width: 620px; flex-shrink: 0; }
+.sc-panel { width: 620px; height: 648px; }
+.sc-img { width: 596px; height: 624px; object-fit: contain; }
+.sc-right { width: 1078px; }
+.row4 { display: grid; grid-template-columns: 252px 252px 252px 252px; gap: 22px; }
+.row4-tile { background: #033EA2; border-radius: 12px; padding: 16px 22px; box-sizing: border-box; height: 190px; }
+.row4-num { font-size: 48px; line-height: 58px; font-weight: 700; color: #FFFFFF; }
+.row4-lab { font-size: 24px; line-height: 30px; color: #9ED8F5; margin-top: 4px; }
+.sc-bul { margin-top: 30px; }
+.scm { display: grid; grid-template-columns: 1010px 694px; gap: 44px; }
+.scm-panel { width: 1010px; height: 520px; }
+.scm-img { width: 986px; height: 496px; object-fit: contain; }
+.t28 { font-size: 28px; line-height: 35px; color: #0B1A28; }
+.scm-img2 { width: 694px; height: 390px; object-fit: cover; border-radius: 12px; }
+.scm-facts { display: grid; grid-template-columns: 410px 410px 410px 410px; gap: 36px; margin-top: 22px; }
+.fact { border-left: 6px solid #009BDE; padding-left: 18px; box-sizing: border-box; }
+.fact-h { font-size: 36px; line-height: 42px; font-weight: 700; color: #033EA2; }
+.fact-p { font-size: 24px; line-height: 30px; color: #5E7080; margin-top: 2px; }
+
+/* drinking water */
+.ws { display: flex; gap: 44px; }
+.ws-left { width: 400px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
+.ws-stat { background: #033EA2; border-radius: 12px; padding: 16px 24px; box-sizing: border-box; height: 150px; }
+.ws-right { width: 1304px; }
+.ws-panel { width: 1304px; height: 490px; background: #FFFFFF; border: 2px solid #D7E4EF; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.ws-img { width: 1260px; height: 470px; object-fit: contain; }
+.ws-foot { display: grid; grid-template-columns: 554px 554px 554px; gap: 43px; margin-top: 26px; }
+
+/* dholera */
+.dh { display: flex; gap: 44px; }
+.dh-left { width: 648px; height: 690px; display: flex; flex-direction: column; justify-content: space-between; }
+.dh-right { width: 1056px; }
+.dh-panel { width: 1056px; height: 440px; }
+.dh-img { width: 1028px; height: 412px; object-fit: contain; }
+.dh-stats { display: flex; gap: 29px; margin-top: 16px; }
+.dh-stat { width: 332px; }
+
+/* steps */
+.step-row { display: grid; grid-template-columns: 410px 410px 410px 410px; gap: 36px; }
+.step { background: #EEF4FB; border-radius: 12px; padding: 22px 26px; box-sizing: border-box; height: 190px; }
+.step-n { font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: 3px; color: #006FA8; }
+.step-h { font-size: 30px; line-height: 36px; font-weight: 700; color: #0B1A28; margin-top: 8px; }
+.step-p { font-size: 24px; line-height: 30px; color: #5E7080; margin-top: 6px; }
+.few { display: flex; gap: 44px; margin-top: 34px; }
+.few-left { width: 1010px; }
+.few-right { width: 694px; }
+
+/* reuse and lakes */
+.duo { display: grid; grid-template-columns: 852px 852px; gap: 44px; }
+.rl { background: #EEF4FB; border-radius: 12px; height: 660px; padding: 34px 38px; box-sizing: border-box; }
+.rl-num { font-size: 96px; line-height: 104px; font-weight: 700; color: #033EA2; margin-top: 10px; }
+.rl-lab { font-size: 28px; line-height: 35px; color: #5E7080; }
+.rl-h { font-size: 34px; line-height: 42px; font-weight: 700; color: #0B1A28; margin-top: 22px; }
+.rl-bul { margin-top: 18px; }
+
+/* method chain */
+.ch-row { display: grid; grid-template-columns: 268px 268px 268px 268px 268px 268px; gap: 28px; }
+.ch { background: #EEF4FB; border-radius: 12px; height: 370px; padding: 20px 22px; box-sizing: border-box; border-top: 8px solid #033EA2; }
+.ch-n { font-size: 24px; line-height: 28px; font-weight: 700; letter-spacing: 3px; color: #006FA8; }
+.ch-h { font-size: 32px; line-height: 38px; font-weight: 700; color: #0B1A28; margin-top: 6px; height: 76px; }
+.ch-p { font-size: 24px; line-height: 30px; color: #5E7080; height: 90px; }
+.ch-num { font-size: 46px; line-height: 54px; font-weight: 700; color: #033EA2; margin-top: 6px; }
+.ch-l { font-size: 24px; line-height: 30px; color: #0B1A28; }
+.pts { display: grid; grid-template-columns: 554px 554px 554px; gap: 43px; margin-top: 34px; }
+.pt { border-left: 6px solid #009BDE; padding-left: 20px; box-sizing: border-box; }
+.pt-h { font-size: 30px; line-height: 36px; font-weight: 700; color: #0A2463; }
+.pt-p { font-size: 26px; line-height: 33px; color: #0B1A28; margin-top: 6px; }
+
+/* numbers */
+.grid3 { display: grid; grid-template-columns: 554px 554px 554px; gap: 36px 43px; }
+.bigstat { background: #033EA2; border-radius: 12px; height: 317px; padding: 22px 30px; box-sizing: border-box; }
+.bignum { font-size: 96px; line-height: 110px; font-weight: 700; color: #FFFFFF; }
+.biglab { font-size: 30px; line-height: 38px; color: #9ED8F5; margin-top: 8px; }
+
+/* also delivered */
+.al-grid { display: grid; grid-template-columns: 554px 554px 554px; gap: 26px 43px; }
+.al { border-top: 6px solid #033EA2; padding-top: 14px; box-sizing: border-box; height: 204px; }
+.al-h { font-size: 30px; line-height: 36px; font-weight: 700; color: #0B1A28; }
+.al-p { font-size: 24px; line-height: 30px; color: #5E7080; margin-top: 6px; }
+
+/* clients and tools */
+.ct { background: #EEF4FB; border-radius: 12px; height: 680px; padding: 34px 38px; box-sizing: border-box; }
+.ct-h { font-size: 34px; line-height: 42px; font-weight: 700; color: #0B1A28; }
+.ct-g { font-size: 28px; line-height: 35px; font-weight: 700; color: #033EA2; margin-top: 24px; }
+.ct-t { font-size: 28px; line-height: 36px; color: #0B1A28; margin-top: 6px; }
+
+/* closing */
+.close { background: #0A2463; padding: 101px 86px 0 778px; color: #FFFFFF; }
+.close-bg { position: absolute; left: 0; top: 0; width: 662px; height: 1080px; object-fit: cover; }
+.close-logo { width: 346px; height: 158px; object-fit: contain; }
+.close-title { width: 1050px; font-size: 72px; line-height: 82px; font-weight: 700; color: #FFFFFF; margin-top: 72px; }
+.close-body { width: 1040px; font-size: 32px; line-height: 41px; color: #9ED8F5; margin-top: 40px; }
+.close-name { font-size: 30px; line-height: 40px; font-weight: 700; color: #FFFFFF; margin-top: 80px; }
+.close-line { font-size: 30px; line-height: 40px; color: #FFFFFF; }
+/* leadership */
+.ld-row { display: flex; gap: 28px; }
+.ld-row2 { margin-top: 24px; }
+.ld-card { width: 860px; height: 330px; flex-shrink: 0; box-sizing: border-box; background: #EEF4FB; border-top: 8px solid #033EA2; border-radius: 12px; padding: 28px 36px 24px 36px; }
+.ld-name { font-size: 40px; line-height: 48px; font-weight: 700; color: #0A2463; }
+.ld-role { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: 0.08em; color: #033EA2; margin-top: 8px; }
+.ld-text { font-size: 30px; line-height: 40px; color: #0B1A28; margin-top: 16px; }
+
+.pg::after,.pg-d::after{content:attr(data-n)}
+</style>
+<link rel="icon" type="image/png" sizes="24x24" href="img/brand/cwd-favicon.png">
+</head>
+<body>
+<div class="v-track" id="track" tabindex="0" role="region" aria-label="Slides. Use the left and right arrow keys to move between them.">
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 1 of 21: Integrated water management"><div class="v-fit">
+<section id="cover" class="cover">
+<div class="cover-panel">
+<div>
+<img class="cover-logo" src="img/logo_white.png" alt="Clear Water Dynamics logo">
+<p class="cover-kicker">PROJECT PORTFOLIO  |  DECEMBER 2026</p>
+<h1 class="cover-title">Integrated water management</h1>
+<p class="cover-sub">Twelve flagship projects along the journey of water</p>
+<div class="cover-stats">
+<div class="cover-stat"><p class="cover-num">125+</p><p class="cover-lab">projects delivered</p></div>
+<div class="cover-stat"><p class="cover-num">4</p><p class="cover-lab">continents</p></div>
+<div class="cover-stat"><p class="cover-num">6</p><p class="cover-lab">engineering verticals</p></div>
+</div>
+</div>
+<p class="cover-contact">www.clearwaterdynamics.com  |  info@clearwaterdynamics.com<br>Bengaluru, India</p>
+</div>
+<img class="cg-a1" src="img/up_subcatch.jpg" alt="City drainage model divided into subcatchments">
+<img class="cg-a2" src="img/odisha.jpg" alt="Modelled drain network of a town">
+<img class="cg-a3" src="img/zoning.jpg" alt="Flood plain zoning map">
+<img class="cg-b1" src="img/flooddepth.jpg" alt="Simulated flood depth map">
+<img class="cg-b2" src="img/up_cells.jpg" alt="Drainage subcatchments on LiDAR terrain">
+<img class="cg-b3" src="img/vcnr.jpg" alt="Lake and stream layout">
+<div class="cover-band"><p class="cover-tag">Engineering Every Drop.</p></div>
+</section>
+</div><p class="v-cap"><b>01</b>Integrated water management</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 2 of 21: One team owns the whole journey of water"><div class="v-fit">
+<section id="journey" class="s-dark">
+<img class="logo" src="img/logo_white.png" alt="Clear Water Dynamics logo">
+<h2 class="title-d">One team owns the whole journey of water</h2>
+<div class="wj-row"><div class="wj"><p class="wj-no">STAGE 01</p><h3 class="wj-h">City storm water</h3><p class="wj-p">Master plans and DPRs for whole cities</p><p class="wj-n">3 flagship projects</p></div><x-shape kind="arrow-right" style="background:#9ED8F5; width:30px; height:18px; flex-shrink:0"></x-shape><div class="wj"><p class="wj-no">STAGE 02</p><h3 class="wj-h">Drinking water</h3><p class="wj-p">Source-to-tap scheme design</p><p class="wj-n">1 flagship project</p></div><x-shape kind="arrow-right" style="background:#9ED8F5; width:30px; height:18px; flex-shrink:0"></x-shape><div class="wj"><p class="wj-no">STAGE 03</p><h3 class="wj-h">Flood resilience</h3><p class="wj-p">Risk, dam break, zoning and warning</p><p class="wj-n">4 flagship projects</p></div><x-shape kind="arrow-right" style="background:#9ED8F5; width:30px; height:18px; flex-shrink:0"></x-shape><div class="wj"><p class="wj-no">STAGE 04</p><h3 class="wj-h">Townships and sites</h3><p class="wj-p">Infrastructure to construction drawings</p><p class="wj-n">1 flagship project</p></div><x-shape kind="arrow-right" style="background:#9ED8F5; width:30px; height:18px; flex-shrink:0"></x-shape><div class="wj"><p class="wj-no">STAGE 05</p><h3 class="wj-h">Reuse and groundwater</h3><p class="wj-p">Water security for industry and estates</p><p class="wj-n">2 flagship projects</p></div><x-shape kind="arrow-right" style="background:#9ED8F5; width:30px; height:18px; flex-shrink:0"></x-shape><div class="wj"><p class="wj-no">STAGE 06</p><h3 class="wj-h">Lakes and rivers</h3><p class="wj-p">Rejuvenation and water quality</p><p class="wj-n">1 flagship project</p></div></div>
+<div class="jways">
+<div class="jusual"><p class="jway-label">THE USUAL WAY</p><h3 class="jway-h">Five specialists, five contracts</h3><p class="jway-p">Survey, floods, groundwater, sanitation and supply: the client hires and coordinates every specialist, and carries the coordination risk.</p></div>
+<div class="jcwd"><p class="jway-label">THE CWD WAY</p><h3 class="jway-h">One partner. One contract. One responsibility.</h3><p class="jway-p">Every stage draws on the same survey data and hydraulic models, so a design decision upstream is tested for its effect downstream.</p></div>
+</div>
+<p class="foot-d">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg-d" data-n="2"></p>
+</section>
+</div><p class="v-cap"><b>02</b>One team owns the whole journey of water</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 3 of 21: Twelve flagship projects cover six stages of the journey"><div class="v-fit">
+<section id="shortlist" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Twelve flagship projects cover six stages of the journey</h2>
+<div class="sl-grid"><div class="sl-live"><p class="sl-id">01  CITY STORM WATER</p><h3 class="sl-h">Six-city storm water master plans</h3><p class="sl-n">Uttar Pradesh. 617 sq km, 460 wards. Ongoing.</p></div><div class="sl"><p class="sl-id">01  CITY STORM WATER</p><h3 class="sl-h">Kigali storm water master plan</h3><p class="sl-n">Rwanda. 730 sq km, World Bank funded.</p></div><div class="sl"><p class="sl-id">01  CITY STORM WATER</p><h3 class="sl-h">Seven-town drainage DPRs, Odisha</h3><p class="sl-n">99 sq km across seven towns.</p></div><div class="sl"><p class="sl-id">02  DRINKING WATER</p><h3 class="sl-h">Twelve drinking water schemes, Karnataka</h3><p class="sl-n">13.9 lakh people, 121.9 MLD.</p></div><div class="sl"><p class="sl-id">03  FLOOD RESILIENCE</p><h3 class="sl-h">City flood early warning model</h3><p class="sl-n">Uttar Pradesh. 1D-2D model, real-time alerts.</p></div><div class="sl"><p class="sl-id">03  FLOOD RESILIENCE</p><h3 class="sl-h">Dam-break study and embankment design</h3><p class="sl-n">Uttar Pradesh. 110 ha site, 20 sq km survey.</p></div><div class="sl"><p class="sl-id">03  FLOOD RESILIENCE</p><h3 class="sl-h">Solar park flood protection, Dholera</h3><p class="sl-n">Gujarat. 1,000 MW park, 100-year storm with tide.</p></div><div class="sl"><p class="sl-id">03  FLOOD RESILIENCE</p><h3 class="sl-h">Flood plain zoning, Uttarakhand</h3><p class="sl-n">Suswa, Kosi and Gola rivers.</p></div><div class="sl"><p class="sl-id">04  TOWNSHIPS AND SITES</p><h3 class="sl-h">353-acre integrated township</h3><p class="sl-n">Uttar Pradesh. 22.77 km of roads, GFC drawings.</p></div><div class="sl"><p class="sl-id">05  REUSE AND GROUNDWATER</p><h3 class="sl-h">Golf resort water sustainability plan</h3><p class="sl-n">Karnataka. 450 acres, 22 new lakes, 4.5 MLD.</p></div><div class="sl"><p class="sl-id">05  REUSE AND GROUNDWATER</p><h3 class="sl-h">Treated sewage reuse, Jharsuguda</h3><p class="sl-n">Odisha. 19 MLD of industrial demand.</p></div><div class="sl"><p class="sl-id">06  LAKES AND RIVERS</p><h3 class="sl-h">Lake and channel rejuvenation</h3><p class="sl-n">Karnataka, Telangana, Rajasthan. 150 MLD.</p></div></div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="3"></p>
+</section>
+</div><p class="v-cap"><b>03</b>Twelve flagship projects cover six stages of the journey</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 4 of 21: Six cities, 617 sq km: one method for city storm water drainage master plans"><div class="v-fit">
+<section id="six-cities" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Six cities, 617 sq km: one method for city storm water<br>drainage master plans</h2>
+<div class="sc">
+<div class="sc-left"><div class="panel sc-panel"><img class="sc-img" src="img/up_subcatch.jpg" alt="Map of one city divided into 4,964 subcatchments, shaded by design rainfall"></div><p class="cap">One of the six cities: 4,964 subcatchments, each with its own design rainfall</p></div>
+<div class="sc-right"><p class="live">ONGOING  |  SIX MUNICIPAL CORPORATIONS, UTTAR PRADESH</p><div class="row4" style="margin-top:22px"><div class="row4-tile"><p class="row4-num">617</p><p class="row4-lab">sq km study area</p></div><div class="row4-tile"><p class="row4-num">460</p><p class="row4-lab">municipal wards</p></div><div class="row4-tile"><p class="row4-num">3,505 km</p><p class="row4-lab">of drains surveyed</p></div><div class="row4-tile"><p class="row4-num">280</p><p class="row4-lab">sq km of UAV LiDAR</p></div></div><ul class="bul sc-bul"><li>Phase A is a city-wide storm water drainage master plan for each city. Phase B is DPRs for the priority works.</li><li>One GIS database schema and one live progress dashboard across all six cities</li><li>A 1D-2D PCSWMM model for each city, built on catchment boundaries and checked against HEC-RAS 2D</li><li>5-year design storm, 25-year check on primary drains, scenarios from 2 to 100 years</li><li>Grey and blue-green measures tested together: culverts, detention, wetlands and source control</li></ul></div>
+</div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="4"></p>
+</section>
+</div><p class="v-cap"><b>04</b>Six cities, 617 sq km: one method for city storm water drainage master plans</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 5 of 21: Every drain in the model has a surveyed level behind it"><div class="v-fit">
+<section id="six-cities-method" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Every drain in the model has a surveyed level behind it</h2>
+<div class="scm">
+<div><div class="panel scm-panel"><img class="scm-img" src="img/up_cells.jpg" alt="Drain network of one city with a detail of subcatchment cells cut at drain inlets"></div><p class="cap">One of the six cities: subcatchments are cut at drain inlets on LiDAR terrain, not on a uniform grid</p></div>
+<div><img class="scm-img2" src="img/up_cells.jpg" alt="Drainage subcatchments on LiDAR terrain"><p class="cap">Pipes and surface flooding solved together in PCSWMM 2D</p><p class="t28" style="margin-top:12px">Two 2D engines, one check: the coupled result is compared with an independent HEC-RAS 2D run before a flood map is issued.</p></div>
+</div>
+<div class="scm-facts"><div class="fact"><p class="fact-h">8.12 lakh</p><p class="fact-p">DGPS observations across the six cities</p></div><div class="fact"><p class="fact-h">41, 551 and 300</p><p class="fact-p">static points, ground control points and temporary benchmarks</p></div><div class="fact"><p class="fact-h">4,964</p><p class="fact-p">subcatchments in one city model</p></div><div class="fact"><p class="fact-h">18,500+</p><p class="fact-p">geotagged field photographs</p></div></div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="5"></p>
+</section>
+</div><p class="v-cap"><b>05</b>Every drain in the model has a surveyed level behind it</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 6 of 21: Kigali, Rwanda: a city-wide storm water master plan built on nature-based solutions"><div class="v-fit">
+<section id="kigali" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Kigali, Rwanda: a city-wide storm water master plan<br>built on nature-based solutions</h2>
+<div class="proj">
+<div class="proj-text"><div><p class="meta">Kigali, Rwanda  |  World Bank funded, with Shah Technical Consultancy  |  Started May 2022</p><ul class="bul proj-bul"><li>Rainfall analysis, design storms and 1D-2D hydraulic simulation of the city&#x27;s drainage</li><li>Flood hotspots and bottlenecks mapped for present and future urban growth</li><li>Wetlands and lakes designed in as natural retention, with ponds, swales and green space</li><li>Climate change built into the models over a 30-year horizon, and design standards drafted</li></ul></div><div class="stats3"><div class="stat stat3"><p class="num">730</p><p class="lab">sq km city area</p></div><div class="stat stat3"><p class="num">37</p><p class="lab">wetlands in the drainage design</p></div><div class="stat stat3"><p class="num">800+</p><p class="lab">culverts and bridges assessed</p></div></div></div>
+<div class="proj-pic"><div class="panel proj-panel"><img class="proj-img" src="img/kigali.jpg" alt="Map of the Kigali model domain with rivers and discharge stations"></div><p class="cap">Kigali model domain, major rivers and discharge stations</p></div>
+</div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="6"></p>
+</section>
+</div><p class="v-cap"><b>06</b>Kigali, Rwanda: a city-wide storm water master plan built on nature-based solutions</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 7 of 21: Odisha: storm water drainage DPRs for seven towns, from survey to bill of quantities"><div class="v-fit">
+<section id="odisha" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Odisha: storm water drainage DPRs for seven towns,<br>from survey to bill of quantities</h2>
+<div class="proj">
+<div class="proj-pic"><div class="panel proj-panel"><img class="proj-img" src="img/odisha.jpg" alt="Modelled drain network of a town in Odisha with interceptor, storages and pumps"></div><p class="cap">Surada town: modelled drains, interceptor, storages and pumps</p></div>
+<div class="proj-text"><div><p class="meta">Odisha, India  |  Binimise Labs  |  2023 to 2025</p><ul class="bul proj-bul"><li>Drone and DGPS surveys feeding hydrological and hydraulic models of each town</li><li>New, replacement and interceptor drains designed for the flood-prone areas</li><li>Low-impact measures: rain gardens, bioswales and permeable surfaces</li><li>DPRs with L-sections, structural designs, BOQ, cost estimates and environmental assessment</li></ul><p class="impact">Bankable DPRs after the 2022 floods, which affected 6.24 lakh people in the state.</p></div><div class="stats3"><div class="stat stat3"><p class="num">7</p><p class="lab">towns with a full DPR</p></div><div class="stat stat3"><p class="num">99</p><p class="lab">sq km combined area</p></div><div class="stat stat3"><p class="num">9 to 12</p><p class="lab">months per town</p></div></div></div>
+</div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="7"></p>
+</section>
+</div><p class="v-cap"><b>07</b>Odisha: storm water drainage DPRs for seven towns, from survey to bill of quantities</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 8 of 21: Karnataka: twelve scheme designs to bring drinking water to 13.9 lakh people"><div class="v-fit">
+<section id="water-supply" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Karnataka: twelve scheme designs to bring drinking water<br>to 13.9 lakh people</h2>
+<p class="meta">Design consultant to the DBOT contractor  |  Jal Jeevan Mission and AMRUT 2.0  |  Reports issued 2023 to 2025</p>
+<div class="ws" style="margin-top:16px">
+<div class="ws-left"><div class="ws-stat"><p class="row4-num">12</p><p class="row4-lab">design packages</p></div><div class="ws-stat"><p class="row4-num">121.9 MLD</p><p class="row4-lab">treated water demand</p></div><div class="ws-stat"><p class="row4-num">2,900 km</p><p class="row4-lab">of pipe network modelled</p></div></div>
+<div class="ws-right"><div class="ws-panel"><img class="ws-img" src="img/plate_6x2_light.png" alt="Twelve pipe networks drawn from the hydraulic models, one per scheme"></div></div>
+</div>
+<div class="ws-foot"><div class="fact"><p class="fact-h">9 rural multi-village schemes</p><p class="fact-p">Jal Jeevan Mission, from river intake to village tank</p></div><div class="fact"><p class="fact-h">3 towns under AMRUT 2.0</p><p class="fact-p">designed to district metered areas for 24x7 supply</p></div><div class="fact"><p class="fact-h">EPANET and WaterGEMS</p><p class="fact-p">a hydraulic model for every scheme</p></div></div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="8"></p>
+</section>
+</div><p class="v-cap"><b>08</b>Karnataka: twelve scheme designs to bring drinking water to 13.9 lakh people</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 9 of 21: Flood early warning: the hydraulic model behind a city’s alert system"><div class="v-fit">
+<section id="early-warning" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Flood early warning: the hydraulic model behind<br>a city’s alert system</h2>
+<p class="meta">Uttar Pradesh  |  12-month assignment, started July 2024</p>
+<div class="step-row" style="margin-top:26px"><div class="step"><p class="step-n">STEP 1</p><h3 class="step-h">Survey</h3><p class="step-p">Field reconnaissance and DGPS surveys of terrain and drains</p></div><div class="step"><p class="step-n">STEP 2</p><h3 class="step-h">Model</h3><p class="step-p">Rainfall analysis and hydrological and hydraulic models</p></div><div class="step"><p class="step-n">STEP 3</p><h3 class="step-h">Sensors</h3><p class="step-p">Locations fixed for rainfall, water level and flow gauges</p></div><div class="step"><p class="step-n">STEP 4</p><h3 class="step-h">Alerts</h3><p class="step-p">Model results configured for automated real-time alerts</p></div></div>
+<div class="few">
+<div class="few-left"><ul class="bul"><li>Flood scenarios simulated for the city’s drains and the river beside it</li><li>Sensor locations chosen from the model, so gauges sit where warning time is longest</li><li>Alert thresholds set from modelled water levels</li><li>Models recalibrated as monitoring data arrives</li></ul></div>
+<div class="few-right"><div class="callout"><p class="eyebrow">MODEL HIGHLIGHT</p><p class="callout-text">The model represents a river bund, with its regulator gates and pumps, alongside the city drain network.</p></div></div>
+</div>
+<div class="grid3" style="margin-top:34px"><div class="stat"><p class="num">1D-2D</p><p class="lab">city drainage model</p></div><div class="stat"><p class="num">Real-time</p><p class="lab">automated alerts</p></div><div class="stat"><p class="num">12</p><p class="lab">month assignment</p></div></div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="9"></p>
+</section>
+</div><p class="v-cap"><b>09</b>Flood early warning: the hydraulic model behind a city’s alert system</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 10 of 21: Dam-break modelling and an embankment design for an industrial site in three months"><div class="v-fit">
+<section id="dam-break" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Dam-break modelling and an embankment design<br>for an industrial site in three months</h2>
+<div class="proj">
+<div class="proj-pic"><div class="panel proj-panel"><img class="proj-img" src="img/flooddepth.jpg" alt="Simulated flood depth map around the site"></div><p class="cap">Simulated flood depth around the site</p></div>
+<div class="proj-text"><div><p class="meta">Uttar Pradesh, India  |  Industrial site  |  October 2024 to January 2025</p><ul class="bul proj-bul"><li>Drone and DGPS surveys of the site and surrounding floodplain</li><li>PCSWMM and HEC-RAS models validated against observed flood data</li><li>Breach analysis of a dam 20 km upstream, with climate change scenarios</li><li>Protective embankment designed to Indian standards from flood levels, velocities and erosion checks</li></ul></div><div class="stats3"><div class="stat stat3"><p class="num">20</p><p class="lab">sq km drone and DGPS survey</p></div><div class="stat stat3"><p class="num">110 ha</p><p class="lab">site protected</p></div><div class="stat stat3"><p class="num">3</p><p class="lab">months, survey to design</p></div></div></div>
+</div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="10"></p>
+</section>
+</div><p class="v-cap"><b>10</b>Dam-break modelling and an embankment design for an industrial site in three months</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 11 of 21: Dholera, Gujarat: protecting a 1,000 MW solar park from tidal and rainfall flooding"><div class="v-fit">
+<section id="dholera" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Dholera, Gujarat: protecting a 1,000 MW solar park<br>from tidal and rainfall flooding</h2>
+<div class="dh">
+<div class="dh-left"><div><p class="meta">Client: O2 Power  |  July 2020 to February 2021</p><ul class="bul proj-bul"><li>Rainfall analysis, IDF curves and catchment delineation</li><li>1D and 2D PCSWMM models of 50 and 100-year rainfall with tide</li><li>Flood depths mapped and safe site levels fixed</li><li>River training, dikes and a storm water drainage system designed to keep tidal water out</li></ul></div><div class="callout"><p class="eyebrow">MODEL HIGHLIGHT</p><p class="callout-text">High tide and extreme rainfall were modelled together, before and after the proposed mitigation.</p></div></div>
+<div class="dh-right"><div class="panel dh-panel"><img class="dh-img" src="img/dholera.jpg" alt="Flood inundation maps for the solar park before and after mitigation"></div><p class="cap">Maximum flood inundation for the 100-year storm with tide: before mitigation (left) and after (right)</p><div class="dh-stats"><div class="stat dh-stat"><p class="num">1,000 MW</p><p class="lab">solar park in the Dholera Special Investment Region</p></div><div class="stat dh-stat"><p class="num">750 mm</p><p class="lab">peak flood depth before mitigation</p></div><div class="stat dh-stat"><p class="num">100-year</p><p class="lab">rainfall event modelled together with tide</p></div></div></div>
+</div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="11"></p>
+</section>
+</div><p class="v-cap"><b>11</b>Dholera, Gujarat: protecting a 1,000 MW solar park from tidal and rainfall flooding</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 12 of 21: Uttarakhand: flood plain zoning on three tributaries of the Ganga"><div class="v-fit">
+<section id="zoning" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Uttarakhand: flood plain zoning on three tributaries<br>of the Ganga</h2>
+<div class="proj">
+<div class="proj-text"><div><p class="meta">Uttarakhand, India  |  Superintending Engineer, state government  |  October 2023 to September 2024</p><ul class="bul proj-bul"><li>Flood hazard maps from probability assessment, historical floods and hydraulic simulation</li><li>A zoning framework that restricts development in high-risk zones</li><li>Risk assessments for existing structures</li><li>Land-use guidance that preserves the river ecosystem</li></ul><p class="impact">Hazard maps become rules that keep new construction out of high-risk belts.</p></div><div class="stats3"><div class="stat stat3"><p class="num">3</p><p class="lab">rivers: Suswa, Kosi and Gola</p></div><div class="stat stat3"><p class="num">11</p><p class="lab">month assignment</p></div></div></div>
+<div class="proj-pic"><div class="panel proj-panel"><img class="proj-img" src="img/zoning.jpg" alt="Flood plain zoning map over satellite imagery"></div><p class="cap">Zoning study area in the Doon valley</p></div>
+</div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="12"></p>
+</section>
+</div><p class="v-cap"><b>12</b>Uttarakhand: flood plain zoning on three tributaries of the Ganga</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 13 of 21: A 353-acre integrated township designed from survey to construction drawings"><div class="v-fit">
+<section id="township" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">A 353-acre integrated township designed from survey<br>to construction drawings</h2>
+<div class="proj">
+<div class="proj-pic"><div class="panel proj-panel"><img class="proj-img" src="img/township.jpg" alt="Master plan drawing of an integrated township"></div><p class="cap">Township master plan with road and utility corridors</p></div>
+<div class="proj-text"><div><p class="meta">Uttar Pradesh, India  |  Full infrastructure design engagement  |  Survey to good-for-construction stage</p><ul class="bul proj-bul"><li>DGPS and UAV survey, site grading and earthworks</li><li>Roads, pavements, culverts and minor bridges</li><li>Storm water drainage, rainwater harvesting and recharge</li><li>Potable, recycled water and sewerage networks</li><li>Power infrastructure, smart street lighting and utility ducts</li><li>BOQ, specifications, institute vetting and construction-stage support</li></ul></div><div class="stats3"><div class="stat stat3"><p class="num">353</p><p class="lab">acres</p></div><div class="stat stat3"><p class="num">22.77 km</p><p class="lab">road network</p></div><div class="stat stat3"><p class="num">GFC</p><p class="lab">drawings and as-builts</p></div></div></div>
+</div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="13"></p>
+</section>
+</div><p class="v-cap"><b>13</b>A 353-acre integrated township designed from survey to construction drawings</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 14 of 21: Sakleshpur: lakes, borewells and recharge balanced in one water model"><div class="v-fit">
+<section id="golf-resort" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Sakleshpur: lakes, borewells and recharge balanced<br>in one water model</h2>
+<div class="proj">
+<div class="proj-text"><div><p class="meta">Sakleshpur, Karnataka  |  VCNR Group, 450-acre golf resort  |  Started November 2024</p><ul class="bul proj-bul"><li>DGPS, drone and bathymetric surveys of streams and lakes</li><li>PCSWMM model of the site&#x27;s streams, lakes and external catchments</li><li>22 new lakes linked by weirs and orifices, with a pumping strategy</li><li>Well inventory, pumping tests and resistivity soundings to locate 12 new tapping points</li><li>Safe yields confirmed and point-recharge structures designed</li></ul></div><div class="stats3"><div class="stat stat3"><p class="num">450</p><p class="lab">acres in the Western Ghats</p></div><div class="stat stat3"><p class="num">22</p><p class="lab">new lakes linked by weirs</p></div><div class="stat stat3"><p class="num">4.5 MLD</p><p class="lab">demand planned for</p></div></div></div>
+<div class="proj-pic"><div class="panel proj-panel"><img class="proj-img" src="img/vcnr.jpg" alt="Lake and stream layout with overflow drains at the golf resort"></div><p class="cap">Existing and proposed lakes with overflow drains</p></div>
+</div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="14"></p>
+</section>
+</div><p class="v-cap"><b>14</b>Sakleshpur: lakes, borewells and recharge balanced in one water model</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 15 of 21: Closing the loop: treated sewage for industry and cleaner water for lakes"><div class="v-fit">
+<section id="reuse-lakes" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Closing the loop: treated sewage for industry<br>and cleaner water for lakes</h2>
+<div class="duo">
+<div class="rl"><p class="eyebrow">05  REUSE  |  JHARSUGUDA, ODISHA</p><p class="rl-num">19 MLD</p><p class="rl-lab">of industrial demand to be met from treated city sewage</p><h3 class="rl-h">Treated sewage reuse feasibility</h3><ul class="bul rl-bul"><li>80 sq km DGPS survey, with hydrological mapping and hydraulic analysis of the water and wastewater systems</li><li>Upgraded sewage collection, tertiary treatment and a conveyance pipeline designed</li><li>Phased implementation plan with cost estimates and environmental assessment</li></ul><p class="meta">Client: VEXL  |  Started December 2024</p></div>
+<div class="rl"><p class="eyebrow">06  LAKES AND RIVERS</p><p class="rl-num">150 MLD</p><p class="rl-lab">of bioremediation treatment proposed for a lake used by 20,000 farmers</p><h3 class="rl-h">Lake and channel rejuvenation</h3><ul class="bul rl-bul"><li>Byramangala Lake, Karnataka: 150 MLD bioremediation treatment proposed to restore irrigation water</li><li>Durgam Cheruvu, Hyderabad: hydrological assessment and treatment plant redesign within a limited footprint</li><li>Amanishah Channel, Jaipur: storm water and water quality modelling with PCSWMM and QUAL2K</li></ul></div>
+</div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="15"></p>
+</section>
+</div><p class="v-cap"><b>15</b>Closing the loop: treated sewage for industry and cleaner water for lakes</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 16 of 21: One chain of evidence runs under every project, from a surveyed level to a costed design"><div class="v-fit">
+<section id="method" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">One chain of evidence runs under every project,<br>from a surveyed level to a costed design</h2>
+<div class="ch-row"><div class="ch"><p class="ch-n">STEP 1</p><h3 class="ch-h">Survey</h3><p class="ch-p">DGPS, UAV LiDAR, bathymetry</p><p class="ch-num">8.12 lakh</p><p class="ch-l">DGPS observations in one programme</p></div><div class="ch"><p class="ch-n">STEP 2</p><h3 class="ch-h">GIS database</h3><p class="ch-p">Drains, wards, outfalls, structures</p><p class="ch-num">40+</p><p class="ch-l">layer types on one schema</p></div><div class="ch"><p class="ch-n">STEP 3</p><h3 class="ch-h">Rainfall</h3><p class="ch-p">Design storms and IDF curves</p><p class="ch-num">119 years</p><p class="ch-l">of records behind one design storm</p></div><div class="ch"><p class="ch-n">STEP 4</p><h3 class="ch-h">1D-2D model</h3><p class="ch-p">PCSWMM, HEC-RAS, EPANET, WaterGEMS</p><p class="ch-num">4,964</p><p class="ch-l">subcatchments in one city model</p></div><div class="ch"><p class="ch-n">STEP 5</p><h3 class="ch-h">Flood risk</h3><p class="ch-p">Depth, extent, duration, arrival time</p><p class="ch-num">500-year</p><p class="ch-l">return period for critical sites</p></div><div class="ch"><p class="ch-n">STEP 6</p><h3 class="ch-h">Design and DPR</h3><p class="ch-p">Drains, embankments, networks, BOQ</p><p class="ch-num">GFC</p><p class="ch-l">drawings and as-builts</p></div></div>
+<div class="pts"><div class="pt"><h3 class="pt-h">Design storms that keep their peak</h3><p class="pt-p">A 24-hour storm is routed in 15-minute blocks, so short peaks and long volumes are both represented.</p></div><div class="pt"><h3 class="pt-h">Two engines, one answer</h3><p class="pt-p">Coupled PCSWMM 2D results are checked against an independent HEC-RAS 2D run.</p></div><div class="pt"><h3 class="pt-h">Grey and blue-green together</h3><p class="pt-p">Culverts, detention, wetlands and source control are tested as one system.</p></div></div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="16"></p>
+</section>
+</div><p class="v-cap"><b>16</b>One chain of evidence runs under every project, from a surveyed level to a costed design</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 17 of 21: The portfolio in numbers"><div class="v-fit">
+<section id="numbers" class="s-dark">
+<img class="logo" src="img/logo_white.png" alt="Clear Water Dynamics logo">
+<h2 class="title-d">The portfolio in numbers</h2>
+<div class="grid3"><div class="bigstat"><p class="bignum">125+</p><p class="biglab">projects delivered</p></div><div class="bigstat"><p class="bignum">4</p><p class="biglab">continents</p></div><div class="bigstat"><p class="bignum">1,400+</p><p class="biglab">sq km of cities and towns under storm water master plans and DPRs</p></div><div class="bigstat"><p class="bignum">13.9 lakh</p><p class="biglab">people in the design population of our water supply schemes</p></div><div class="bigstat"><p class="bignum">3,505 km</p><p class="biglab">of city drains surveyed in one programme</p></div><div class="bigstat"><p class="bignum">2 to 500</p><p class="biglab">year return periods modelled</p></div></div>
+<p class="foot-d">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg-d" data-n="17"></p>
+</section>
+</div><p class="v-cap"><b>17</b>The portfolio in numbers</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 18 of 21: Also delivered: nine more assignments across sectors"><div class="v-fit">
+<section id="also-delivered" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Also delivered: nine more assignments across sectors</h2>
+<div class="al-grid"><div class="al"><h3 class="al-h">Food and beverage plant sites, Assam and Uttar Pradesh</h3><p class="al-p">Flood levels to a 500-year return period, 119 years of rainfall analysed, and groundwater sustainability.</p></div><div class="al"><h3 class="al-h">Basin Bridge railway yard, Chennai</h3><p class="al-p">Drainage realigned for elevated tracks, with a pumping system and an O&amp;M plan.</p></div><div class="al"><h3 class="al-h">CMC Vellore town campus</h3><p class="al-p">Storm water master plan from drone survey, with low-impact development.</p></div><div class="al"><h3 class="al-h">Cement plants, Madhya Pradesh</h3><p class="al-p">An 18 km water network for 10,000+ residents, a ridge-crossing pipeline with surge analysis, and a water audit that found 1.3 MLD of savings.</p></div><div class="al"><h3 class="al-h">Coastal golf resort, Goa</h3><p class="al-p">Aquifer mapping and seawater-intrusion risk for a 321-acre site.</p></div><div class="al"><h3 class="al-h">Gosundha Dam, Rajasthan</h3><p class="al-p">Dam-break flood wave, arrival times and inundation mapping.</p></div><div class="al"><h3 class="al-h">Bengaluru developments</h3><p class="al-p">Raja kaluve, nalla and lake outflow studies for residential projects.</p></div><div class="al"><h3 class="al-h">Ore processing plant, Hosapete</h3><p class="al-p">Roads, storm water drainage and nallah management across 161 acres.</p></div><div class="al"><h3 class="al-h">Rainwater harvesting, Bengaluru</h3><p class="al-p">16 government schools with the NASSCOM GCC consortium.</p></div></div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="18"></p>
+</section>
+</div><p class="v-cap"><b>18</b>Also delivered: nine more assignments across sectors</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 19 of 21: Clients we serve and the tools we work with"><div class="v-fit">
+<section id="clients-tools" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Clients we serve and the tools we work with</h2>
+<div class="duo">
+<div class="ct"><h3 class="ct-h">Clients we serve</h3><p class="ct-g">Governments</p><p class="ct-t">Governments of Odisha, Karnataka, Andhra Pradesh and Uttar Pradesh</p><p class="ct-g">Developers</p><p class="ct-t">Prestige Group, Aditya Birla Estates, Vaishnavi Group, Goyal &amp; Co, VCNR Group</p><p class="ct-g">Industry and energy</p><p class="ct-t">Hindalco, Amazon Web Services, O2 Power, AB Mauri India, SMIORE</p><p class="ct-g">Engineering and institutional partners</p><p class="ct-t">L&amp;T Infra Engineering, Suprada Constructions, Atone Projects, Christian Medical College Vellore</p></div>
+<div class="ct"><h3 class="ct-h">Tools and standards</h3><p class="ct-g">Modelling</p><p class="ct-t">PCSWMM, EPA SWMM, HEC-RAS, HEC-HMS, SWAT, EPANET, WaterGEMS, SewerGEMS, QUAL2K</p><p class="ct-g">GIS and remote sensing</p><p class="ct-t">ArcGIS, QGIS, Google Earth Engine</p><p class="ct-g">Survey</p><p class="ct-t">Drone photogrammetry, LiDAR, DGPS, bathymetry</p><p class="ct-g">Design</p><p class="ct-t">AutoCAD, Civil 3D, STAAD.Pro, ETABS, Python</p><p class="ct-g">Design standards</p><p class="ct-t">CPHEEO 2019, IRC:SP:50-2013, NDMA 2010</p></div>
+</div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="19"></p>
+</section>
+</div><p class="v-cap"><b>19</b>Clients we serve and the tools we work with</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 20 of 21: Leadership: the people behind the work"><div class="v-fit">
+<section id="leadership" class="s">
+<img class="logo" src="img/logo.png" alt="Clear Water Dynamics logo">
+<h2 class="title">Leadership: the people behind the work</h2>
+<div class="ld-row"><div class="ld-card"><h3 class="ld-name">Shyam Prasad, PE</h3><p class="ld-role">FOUNDER</p><p class="ld-text">25 years in water resources engineering. A US-licensed Professional Engineer with expertise in hydrologic and hydraulic modelling and flood mitigation, with World Bank and ADB experience.</p></div><div class="ld-card"><h3 class="ld-name">Rajeshwar Rangaswamy</h3><p class="ld-role">CHIEF EXECUTIVE OFFICER</p><p class="ld-text">10 years in the water sector as Chief Executive Officer, leading projects in water management and water technologies.</p></div></div>
+<div class="ld-row ld-row2"><div class="ld-card"><h3 class="ld-name">Dr. Veethahavya</h3><p class="ld-role">TECHNICAL HEAD</p><p class="ld-text">Hydrologist and hydrogeologist specialising in numerical modelling of groundwater and surface water.</p></div><div class="ld-card"><h3 class="ld-name">Amarnath C R</h3><p class="ld-role">HEAD, DESIGN AND OPERATIONS</p><p class="ld-text">10+ years in river and flood modelling, hydrology and hydraulics, GIS and remote sensing. M.Tech in Hydraulics Engineering.</p></div></div>
+<p class="foot">Clear Water Dynamics  |  Water, Environment and Infrastructure Planning</p>
+<p class="pg" data-n="20"></p>
+</section>
+</div><p class="v-cap"><b>20</b>Leadership: the people behind the work</p></div>
+<div class="v-fr" role="group" aria-roledescription="slide" aria-label="Slide 21 of 21: Bring us the water problem, whichever stage it is at"><div class="v-fit">
+<section id="contact" class="close">
+<img class="close-bg" src="img/water.jpg" alt="" data-alt="decorative">
+<img class="close-logo" src="img/logo_white.png" alt="Clear Water Dynamics logo">
+<h2 class="close-title">Bring us the water problem, whichever stage it is at</h2>
+<p class="close-body">We would welcome the opportunity to present our experience and approach in more detail.</p>
+<p class="close-name">info@clearwaterdynamics.com  |  +91 9164589919</p>
+<p class="close-line">www.clearwaterdynamics.com  |  Bengaluru, India</p>
+</section>
+</div><p class="v-cap"><b>21</b>Bring us the water problem, whichever stage it is at</p></div>
+</div>
+<div class="v-bar"><i id="prog"></i>
+<span class="v-name"><b>Clear Water Dynamics</b> · Integrated water management portfolio</span>
+<button type="button" id="prev" aria-label="Previous slide">&#8592;</button>
+<span class="v-count" id="count" aria-live="polite">1 / 21</span>
+<button type="button" id="next" aria-label="Next slide">&#8594;</button>
+<button type="button" id="gridb" aria-pressed="false">All slides</button>
+<button type="button" id="fsb" hidden>Full screen</button>
+<button type="button" id="printb" hidden>Print or save PDF</button>
+</div>
+<script>
+(() => {
+const track = document.getElementById('track'), frames = [...track.children], N = frames.length;
+const count = document.getElementById('count'), prog = document.getElementById('prog');
+const prev = document.getElementById('prev'), next = document.getElementById('next'), gridb = document.getElementById('gridb');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+let cur = 0, grid = false, lock = 0;
+function size() {
+  if (grid) { const w = frames[0].clientWidth; track.style.setProperty('--k', (w / 1920).toFixed(5)); return; }
+  const w = track.clientWidth, h = track.clientHeight, pad = w < 700 ? 8 : 22;
+  track.style.setProperty('--k', Math.max(0.1, Math.min((w - 2 * pad) / 1920, (h - 2 * pad) / 1080)).toFixed(5));
+}
+function show() { count.textContent = (cur + 1) + ' / ' + N; prog.style.width = ((cur + 1) / N * 100) + '%'; prev.disabled = cur === 0; next.disabled = cur === N - 1; }
+function go(i, instant) {
+  cur = Math.max(0, Math.min(N - 1, i)); show();
+  if (!grid) { lock = performance.now() + 900; track.scrollTo({left: cur * track.clientWidth, behavior: instant || calm.matches ? 'auto' : 'smooth'}); }
+}
+function setGrid(on) {
+  grid = on; document.body.classList.toggle('grid', on); gridb.setAttribute('aria-pressed', String(on)); gridb.textContent = on ? 'Back to slide' : 'All slides';
+  size();
+  if (on) frames[cur].scrollIntoView({block: 'center'}); else { window.scrollTo(0, 0); go(cur, true); track.focus({preventScroll: true}); }
+}
+let tick = 0;
+track.addEventListener('scrollend', () => { lock = 0; });
+track.addEventListener('scroll', () => { if (grid || performance.now() < lock) return; cancelAnimationFrame(tick); tick = requestAnimationFrame(() => { const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i !== cur) { cur = Math.max(0, Math.min(N - 1, i)); show(); } }); });
+prev.addEventListener('click', () => go(cur - 1)); next.addEventListener('click', () => go(cur + 1));
+gridb.addEventListener('click', () => setGrid(!grid));
+frames.forEach((f, i) => { f.addEventListener('click', () => { if (grid) { cur = i; setGrid(false); } });
+  f.addEventListener('keydown', (ev) => { if (grid && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); cur = i; setGrid(false); } }); });
+document.addEventListener('keydown', (ev) => {
+  if (ev.target.closest && ev.target.closest('button')) { if (ev.key === ' ' || ev.key === 'Enter') return; }
+  if (grid) { if (ev.key === 'Escape' || ev.key === 'g' || ev.key === 'G') setGrid(false); return; }
+  const k = ev.key;
+  if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { ev.preventDefault(); go(cur + 1); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { ev.preventDefault(); go(cur - 1); }
+  else if (k === 'Home') { ev.preventDefault(); go(0); } else if (k === 'End') { ev.preventDefault(); go(N - 1); }
+  else if (k === 'g' || k === 'G') setGrid(true);
+});
+const fsb = document.getElementById('fsb'), printb = document.getElementById('printb');
+if (document.fullscreenEnabled && !framed) { fsb.hidden = false; fsb.addEventListener('click', () => { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); }); }
+if (!framed) { printb.hidden = false; printb.addEventListener('click', () => window.print()); }
+new ResizeObserver(() => { size(); if (!grid) track.scrollTo({left: cur * track.clientWidth, behavior: 'auto'}); }).observe(track);
+size(); show();
+})();
+</script>
+</body>
+</html>

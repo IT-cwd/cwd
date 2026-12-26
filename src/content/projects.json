@@ -1,0 +1,852 @@
+{
+  "asOf": "2026-12-25",
+  "_about": "The twelve flagship projects shown on the portfolio pages. Text is as published on the pages. Uttar Pradesh projects are deliberately described without city or client names: keep it that way. Site coordinates are read back from the pin positions on the page map (about +/- 0.05 degree); check them before putting pins on a detailed basemap.",
+  "stages": [
+    {
+      "no": "01",
+      "key": "storm",
+      "name": "City storm water"
+    },
+    {
+      "no": "02",
+      "key": "supply",
+      "name": "Drinking water"
+    },
+    {
+      "no": "03",
+      "key": "flood",
+      "name": "Flood resilience"
+    },
+    {
+      "no": "04",
+      "key": "site",
+      "name": "Townships and sites"
+    },
+    {
+      "no": "05",
+      "key": "reuse",
+      "name": "Reuse and groundwater"
+    },
+    {
+      "no": "06",
+      "key": "lakes",
+      "name": "Lakes and rivers"
+    }
+  ],
+  "projects": [
+    {
+      "id": "P-01",
+      "slug": "six-cities",
+      "stage": {
+        "no": "01",
+        "key": "storm",
+        "name": "City storm water"
+      },
+      "title": "Storm water drainage master plans for six cities",
+      "short_title": "Six-city storm water master plans",
+      "where": "Uttar Pradesh, India",
+      "client_or_programme": "Six municipal corporations, state urban programme",
+      "when": "Ongoing",
+      "ongoing": true,
+      "sectors": [
+        "Government and utilities"
+      ],
+      "headline_figures": [
+        {
+          "value": "617",
+          "label": "Study area",
+          "unit": "km²",
+          "icon": "LandPlot"
+        },
+        {
+          "value": "460",
+          "label": "Municipal wards",
+          "unit": "",
+          "icon": "Building2"
+        },
+        {
+          "value": "3,505",
+          "label": "Drains surveyed",
+          "unit": "km",
+          "icon": "Route"
+        }
+      ],
+      "summary": "One method and one GIS database across six municipal corporations: a city-wide survey, a calibrated 1D-2D drainage model for each city, then DPRs for the priority works.",
+      "impact": "A common design basis, so every DPR in every city can be reviewed on the same footing.",
+      "scope_and_method": [
+        "8.12 lakh DGPS observations, 280 sq km of UAV LiDAR and 18,500+ geotagged field photographs",
+        "Control network of 41 static points, 551 ground control points and 300 temporary benchmarks",
+        "Six city GIS databases on one schema, with a live progress dashboard",
+        "1D-2D PCSWMM models built on catchment boundaries, cross-checked against HEC-RAS 2D",
+        "5-year design storm, 25-year check on primary drains, scenarios from 2 to 100 years",
+        "Grey and blue-green measures tested together: culverts, detention, wetlands and source control"
+      ],
+      "tools_and_standards": "PCSWMM, HEC-RAS 2D, UAV LiDAR, DGPS, GIS dashboard. Designed to CPHEEO 2019, IRC:SP:50-2013 and NDMA 2010.",
+      "image": "/img/up_subcatch.jpg",
+      "image_alt": "Map of one city divided into 4,964 subcatchments, shaded by design rainfall",
+      "image_caption": "One of the six cities: 4,964 subcatchments, each with its own design rainfall",
+      "more_images": [
+        {
+          "image": "/img/up_cells.jpg",
+          "caption": "Subcatchments cut at drain inlets on LiDAR terrain"
+        },
+        {
+          "image": "/img/up_ortho.jpg",
+          "caption": "UAV orthomosaic of a whole city"
+        }
+      ],
+      "map": {
+        "precision": "state only (do not pin a city)",
+        "state": "Uttar Pradesh"
+      }
+    },
+    {
+      "id": "P-02",
+      "slug": "kigali",
+      "stage": {
+        "no": "01",
+        "key": "storm",
+        "name": "City storm water"
+      },
+      "title": "A city-wide storm water master plan built on nature-based solutions",
+      "short_title": "Kigali storm water master plan",
+      "where": "Kigali, Rwanda",
+      "client_or_programme": "World Bank funded, with Shah Technical Consultancy",
+      "when": "Started May 2022",
+      "ongoing": false,
+      "sectors": [
+        "Government and utilities",
+        "Multilateral funded"
+      ],
+      "headline_figures": [
+        {
+          "value": "730",
+          "label": "City area",
+          "unit": "km²",
+          "icon": "LandPlot"
+        },
+        {
+          "value": "37",
+          "label": "Wetlands included in the drainage design",
+          "unit": "",
+          "icon": "Trees"
+        },
+        {
+          "value": "800+",
+          "label": "Culverts and bridges assessed",
+          "unit": "",
+          "icon": "Construction"
+        }
+      ],
+      "summary": "A master plan for a hilly capital that treats its wetlands, lakes and rivers as part of the drainage system.",
+      "impact": "Wetlands and lakes stay in the system as natural flood storage.",
+      "scope_and_method": [
+        "Rainfall analysis, design storms and 1D-2D hydraulic simulation of the city's drainage",
+        "Flood hotspots and bottlenecks mapped for present and future urban growth",
+        "Wetlands and lakes designed in as natural retention, with ponds, swales and green space",
+        "Climate change built into the models over a 30-year horizon, and design standards drafted"
+      ],
+      "tools_and_standards": "1D-2D hydraulic modelling, GIS, nature-based solutions and low-impact development.",
+      "image": "/img/kigali.jpg",
+      "image_alt": "Map of the Kigali model domain with rivers and discharge stations",
+      "image_caption": "Kigali model domain, major rivers and discharge stations",
+      "more_images": [],
+      "map": {
+        "precision": "outside India",
+        "sites": [
+          {
+            "name": "Kigali, Rwanda",
+            "lon": 30.06,
+            "lat": -1.95
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-03",
+      "slug": "odisha",
+      "stage": {
+        "no": "01",
+        "key": "storm",
+        "name": "City storm water"
+      },
+      "title": "Storm water drainage DPRs for seven towns",
+      "short_title": "Seven-town drainage DPRs, Odisha",
+      "where": "Odisha, India",
+      "client_or_programme": "Binimise Labs",
+      "when": "2023 to 2025",
+      "ongoing": false,
+      "sectors": [
+        "Government and utilities"
+      ],
+      "headline_figures": [
+        {
+          "value": "7",
+          "label": "Towns with detailed project reports",
+          "unit": "",
+          "icon": "Building2"
+        },
+        {
+          "value": "99",
+          "label": "Combined study area",
+          "unit": "km²",
+          "icon": "LandPlot"
+        },
+        {
+          "value": "9 to 12",
+          "label": "Time per town",
+          "unit": "months",
+          "icon": "Clock"
+        }
+      ],
+      "summary": "Survey, model and Detailed Project Report for each town, on one repeatable template.",
+      "impact": "Bankable DPRs after the 2022 floods, which affected 6.24 lakh people in the state.",
+      "scope_and_method": [
+        "Drone and DGPS surveys feeding hydrological and hydraulic models of each town",
+        "New, replacement and interceptor drains designed for the flood-prone areas",
+        "Low-impact measures: rain gardens, bioswales and permeable surfaces",
+        "DPRs with L-sections, structural designs, BOQ, cost estimates and environmental assessment"
+      ],
+      "tools_and_standards": "Hydrological and hydraulic modelling, drone photogrammetry, DGPS, GIS.",
+      "image": "/img/odisha.jpg",
+      "image_alt": "Modelled drain network of a town in Odisha with interceptor, storages and pumps",
+      "image_caption": "Surada town: modelled drains, interceptor, storages and pumps",
+      "more_images": [],
+      "map": {
+        "precision": "site",
+        "sites_label": "Towns",
+        "sites": [
+          {
+            "name": "Surada",
+            "lon": 84.43,
+            "lat": 19.76
+          },
+          {
+            "name": "Bellaguntha",
+            "lon": 84.66,
+            "lat": 19.87
+          },
+          {
+            "name": "Buguda",
+            "lon": 84.79,
+            "lat": 19.81
+          },
+          {
+            "name": "Chatrapur",
+            "lon": 84.99,
+            "lat": 19.35
+          },
+          {
+            "name": "Champua",
+            "lon": 85.67,
+            "lat": 22.06
+          },
+          {
+            "name": "Nuapada",
+            "lon": 82.54,
+            "lat": 20.81
+          },
+          {
+            "name": "Birmitrapur",
+            "lon": 84.77,
+            "lat": 22.39
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-04",
+      "slug": "karnataka-supply",
+      "stage": {
+        "no": "02",
+        "key": "supply",
+        "name": "Drinking water"
+      },
+      "title": "Drinking water for 13.9 lakh people across twelve scheme designs",
+      "short_title": "Twelve drinking water schemes, Karnataka",
+      "where": "Karnataka, India",
+      "client_or_programme": "Jal Jeevan Mission and AMRUT 2.0, as design consultant to the DBOT contractor",
+      "when": "Reports issued 2023 to 2025",
+      "ongoing": false,
+      "sectors": [
+        "Government and utilities"
+      ],
+      "headline_figures": [
+        {
+          "value": "12",
+          "label": "Design packages",
+          "unit": "",
+          "icon": "FileCheck2"
+        },
+        {
+          "value": "121.9",
+          "label": "Treated water demand",
+          "unit": "MLD",
+          "icon": "Droplet"
+        },
+        {
+          "value": "2,900",
+          "label": "Pipe network modelled",
+          "unit": "km",
+          "icon": "Network"
+        }
+      ],
+      "summary": "Nine rural multi-village schemes and three towns, each carried from river intake to village tank in a hydraulic model.",
+      "impact": "A design population of 13.9 lakh people in the ultimate design years, 2049 to 2055.",
+      "scope_and_method": [
+        "Intake, treatment, pumping mains, balancing tanks and gravity feeder mains designed as one system",
+        "A hydraulic model in EPANET or WaterGEMS for every scheme",
+        "Sources include the Varahi, Cauvery, Sharavati, Aghanashini and Kali rivers",
+        "Town schemes designed down to district metered areas for 24x7 supply",
+        "DPRs and design reports prepared for department review"
+      ],
+      "tools_and_standards": "EPANET, WaterGEMS, GIS.",
+      "image": "/img/plate_4x3_light.png",
+      "image_alt": "Twelve pipe networks drawn from the hydraulic models, one per scheme",
+      "image_caption": "The twelve networks, drawn from the hydraulic models",
+      "more_images": [],
+      "map": {
+        "precision": "site",
+        "sites_label": "Schemes",
+        "sites": [
+          {
+            "name": "Byndoor",
+            "lon": 74.81,
+            "lat": 13.77
+          },
+          {
+            "name": "Hanur II",
+            "lon": 77.37,
+            "lat": 11.99
+          },
+          {
+            "name": "Bhatkal-Shirali",
+            "lon": 74.54,
+            "lat": 14.11
+          },
+          {
+            "name": "Malavalli",
+            "lon": 77.11,
+            "lat": 12.38
+          },
+          {
+            "name": "Nidugurthi",
+            "lon": 76.53,
+            "lat": 14.96
+          },
+          {
+            "name": "Kodalu",
+            "lon": 76.61,
+            "lat": 15.1
+          },
+          {
+            "name": "Toranagallu",
+            "lon": 76.52,
+            "lat": 15.22
+          },
+          {
+            "name": "Alkod",
+            "lon": 74.46,
+            "lat": 14.44
+          },
+          {
+            "name": "Dandeli",
+            "lon": 74.62,
+            "lat": 15.25
+          },
+          {
+            "name": "Karki",
+            "lon": 74.55,
+            "lat": 14.31
+          },
+          {
+            "name": "Haliyal",
+            "lon": 74.7,
+            "lat": 15.29
+          },
+          {
+            "name": "Siddapura",
+            "lon": 74.87,
+            "lat": 14.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-05",
+      "slug": "early-warning",
+      "stage": {
+        "no": "03",
+        "key": "flood",
+        "name": "Flood resilience"
+      },
+      "title": "The hydraulic model behind a city flood early warning system",
+      "short_title": "City flood early warning model",
+      "where": "Uttar Pradesh, India",
+      "client_or_programme": "City-scale assignment",
+      "when": "12 months, started July 2024",
+      "ongoing": false,
+      "sectors": [
+        "Government and utilities"
+      ],
+      "headline_figures": [
+        {
+          "value": "1D-2D",
+          "label": "City drainage model",
+          "unit": "",
+          "icon": "Layers"
+        },
+        {
+          "value": "Real-time",
+          "label": "Automated alerts",
+          "unit": "",
+          "icon": "Bell"
+        },
+        {
+          "value": "12",
+          "label": "Assignment duration",
+          "unit": "months",
+          "icon": "Clock"
+        }
+      ],
+      "summary": "A calibrated city model that tells the warning system where to put its gauges and when to raise an alert.",
+      "impact": "Gauges sit where warning time is longest, and alert thresholds come from modelled water levels.",
+      "scope_and_method": [
+        "Field reconnaissance and DGPS surveys of terrain and drains",
+        "Rainfall analysis and hydrological and hydraulic models of flood scenarios",
+        "Sensor locations fixed for rainfall, water level and flow gauges",
+        "Model results configured for automated real-time alerts",
+        "A river bund, with its regulator gates and pumps, modelled alongside the city drains"
+      ],
+      "tools_and_standards": "PCSWMM 1D-2D, GIS, IoT telemetry.",
+      "image": null,
+      "image_alt": null,
+      "image_caption": null,
+      "more_images": [],
+      "map": {
+        "precision": "state only (do not pin a city)",
+        "state": "Uttar Pradesh"
+      }
+    },
+    {
+      "id": "P-06",
+      "slug": "dam-break",
+      "stage": {
+        "no": "03",
+        "key": "flood",
+        "name": "Flood resilience"
+      },
+      "title": "Dam-break modelling and embankment design for an industrial site",
+      "short_title": "Dam-break study and embankment design",
+      "where": "Uttar Pradesh, India",
+      "client_or_programme": "Industrial site",
+      "when": "October 2024 to January 2025",
+      "ongoing": false,
+      "sectors": [
+        "Industry and energy"
+      ],
+      "headline_figures": [
+        {
+          "value": "20",
+          "label": "Drone and DGPS survey area",
+          "unit": "km²",
+          "icon": "Scan"
+        },
+        {
+          "value": "110",
+          "label": "Site area protected",
+          "unit": "ha",
+          "icon": "LandPlot"
+        },
+        {
+          "value": "3",
+          "label": "From survey to design",
+          "unit": "months",
+          "icon": "Clock"
+        }
+      ],
+      "summary": "A site 20 km below a dam, surveyed, modelled for breach and climate scenarios, and given an embankment design in one quarter.",
+      "impact": "A flood-hit site with a protection design validated against the flood it had just seen.",
+      "scope_and_method": [
+        "Drone and DGPS surveys of the site and surrounding floodplain",
+        "PCSWMM and HEC-RAS models validated against observed flood data",
+        "Breach analysis of a dam 20 km upstream, with climate change scenarios",
+        "Protective embankment designed to Indian standards from flood levels, velocities and erosion checks"
+      ],
+      "tools_and_standards": "PCSWMM, HEC-RAS 2D, drone photogrammetry, DGPS.",
+      "image": "/img/flooddepth.jpg",
+      "image_alt": "Simulated flood depth map around the site",
+      "image_caption": "Simulated flood depth around the site",
+      "more_images": [],
+      "map": {
+        "precision": "state only (do not pin a city)",
+        "state": "Uttar Pradesh"
+      }
+    },
+    {
+      "id": "P-07",
+      "slug": "dholera",
+      "stage": {
+        "no": "03",
+        "key": "flood",
+        "name": "Flood resilience"
+      },
+      "title": "Protecting a 1,000 MW solar park from tide and rainfall",
+      "short_title": "Solar park flood protection, Dholera",
+      "where": "Dholera, Gujarat",
+      "client_or_programme": "O2 Power",
+      "when": "July 2020 to February 2021",
+      "ongoing": false,
+      "sectors": [
+        "Industry and energy"
+      ],
+      "headline_figures": [
+        {
+          "value": "1,000",
+          "label": "Solar park capacity",
+          "unit": "MW",
+          "icon": "Sun"
+        },
+        {
+          "value": "100-year",
+          "label": "Rainfall event modelled with tide",
+          "unit": "",
+          "icon": "CloudRain"
+        },
+        {
+          "value": "750",
+          "label": "Peak depth before mitigation",
+          "unit": "mm",
+          "icon": "Gauge"
+        }
+      ],
+      "summary": "High tide and extreme rainfall modelled together, before and after mitigation, to fix safe site levels.",
+      "impact": "Safe formation levels set before construction in a tidal special investment region.",
+      "scope_and_method": [
+        "Rainfall analysis, IDF curves and catchment delineation",
+        "1D and 2D PCSWMM models of 50 and 100-year rainfall with tide",
+        "Flood depths mapped and safe site levels fixed",
+        "River training, dikes and a storm water drainage system designed to keep tidal water out"
+      ],
+      "tools_and_standards": "PCSWMM 1D-2D, GIS.",
+      "image": "/img/dholera.jpg",
+      "image_alt": "Flood inundation maps for the solar park before and after mitigation",
+      "image_caption": "100-year storm with tide: before mitigation (left) and after (right)",
+      "more_images": [],
+      "map": {
+        "precision": "site",
+        "sites_label": "",
+        "sites": [
+          {
+            "name": "Dholera",
+            "lon": 72.19,
+            "lat": 22.24
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-08",
+      "slug": "zoning",
+      "stage": {
+        "no": "03",
+        "key": "flood",
+        "name": "Flood resilience"
+      },
+      "title": "Flood plain zoning on three tributaries of the Ganga",
+      "short_title": "Flood plain zoning, Uttarakhand",
+      "where": "Uttarakhand, India",
+      "client_or_programme": "Superintending Engineer, state government",
+      "when": "October 2023 to September 2024",
+      "ongoing": false,
+      "sectors": [
+        "Government and utilities"
+      ],
+      "headline_figures": [
+        {
+          "value": "3",
+          "label": "Rivers studied — Suswa, Kosi and Gola",
+          "unit": "",
+          "icon": "Waves"
+        },
+        {
+          "value": "11",
+          "label": "Assignment duration",
+          "unit": "months",
+          "icon": "Clock"
+        }
+      ],
+      "summary": "Flood hazard maps turned into a zoning framework for construction along Himalayan foothill rivers.",
+      "impact": "Hazard maps become rules that keep new construction out of high-risk belts.",
+      "scope_and_method": [
+        "Flood hazard maps from probability assessment, historical floods and hydraulic simulation",
+        "A zoning framework that restricts development in high-risk zones",
+        "Risk assessments for existing structures",
+        "Land-use guidance that preserves the river ecosystem"
+      ],
+      "tools_and_standards": "Hydrological and hydraulic modelling, GIS.",
+      "image": "/img/zoning.jpg",
+      "image_alt": "Flood plain zoning map over satellite imagery",
+      "image_caption": "Zoning study area in the Doon valley",
+      "more_images": [],
+      "map": {
+        "precision": "site",
+        "sites_label": "",
+        "sites": [
+          {
+            "name": "Doon valley",
+            "lon": 78.1,
+            "lat": 30.19
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-09",
+      "slug": "township",
+      "stage": {
+        "no": "04",
+        "key": "site",
+        "name": "Townships and sites"
+      },
+      "title": "Integrated township infrastructure, from survey to construction drawings",
+      "short_title": "353-acre integrated township",
+      "where": "Uttar Pradesh, India",
+      "client_or_programme": "Full infrastructure design engagement",
+      "when": "Survey to good-for-construction stage",
+      "ongoing": false,
+      "sectors": [
+        "Developers and campuses"
+      ],
+      "headline_figures": [
+        {
+          "value": "353",
+          "label": "Township area",
+          "unit": "acres",
+          "icon": "LandPlot"
+        },
+        {
+          "value": "22.77",
+          "label": "Road network",
+          "unit": "km",
+          "icon": "Route"
+        },
+        {
+          "value": "GFC",
+          "label": "Construction drawings and as-builts",
+          "unit": "",
+          "icon": "PencilRuler"
+        }
+      ],
+      "summary": "A complete urban district designed on one coordinated utility corridor, with every drain and outfall sized on site hydrology.",
+      "impact": "Part of a plotted development portfolio of 10 projects, 1,310+ acres and 36 km of roads in three states.",
+      "scope_and_method": [
+        "DGPS and UAV survey, site grading and earthworks",
+        "Roads, pavements, culverts and minor bridges",
+        "Storm water drainage, rainwater harvesting and recharge",
+        "Potable, recycled water and sewerage networks",
+        "Power infrastructure, smart street lighting and utility ducts",
+        "BOQ, specifications, institute vetting and construction-stage support"
+      ],
+      "tools_and_standards": "Survey, grading, hydraulic design and structural design by one team.",
+      "image": "/img/township.jpg",
+      "image_alt": "Master plan drawing of an integrated township",
+      "image_caption": "Township master plan with road and utility corridors",
+      "more_images": [],
+      "map": {
+        "precision": "state only (do not pin a city)",
+        "state": "Uttar Pradesh"
+      }
+    },
+    {
+      "id": "P-10",
+      "slug": "golf-resort",
+      "stage": {
+        "no": "05",
+        "key": "reuse",
+        "name": "Reuse and groundwater"
+      },
+      "title": "Lakes, borewells and recharge balanced in one water model",
+      "short_title": "Golf resort water sustainability plan",
+      "where": "Sakleshpur, Karnataka",
+      "client_or_programme": "VCNR Group, 450-acre golf resort",
+      "when": "Started November 2024",
+      "ongoing": false,
+      "sectors": [
+        "Developers and campuses"
+      ],
+      "headline_figures": [
+        {
+          "value": "450",
+          "label": "Site area in the Western Ghats",
+          "unit": "acres",
+          "icon": "LandPlot"
+        },
+        {
+          "value": "22",
+          "label": "New lakes linked by weirs",
+          "unit": "",
+          "icon": "Waves"
+        },
+        {
+          "value": "4.5",
+          "label": "Planned water demand",
+          "unit": "MLD",
+          "icon": "Droplet"
+        }
+      ],
+      "summary": "A combined surface and groundwater strategy, from lake water balance to borewells and recharge.",
+      "impact": "A resort planned around its own rain, lakes and aquifer.",
+      "scope_and_method": [
+        "DGPS, drone and bathymetric surveys of streams and lakes",
+        "PCSWMM model of the site's streams, lakes and external catchments",
+        "22 new lakes linked by weirs and orifices, with a pumping strategy",
+        "Well inventory, pumping tests and resistivity soundings to locate 12 new tapping points",
+        "Safe yields confirmed and point-recharge structures designed"
+      ],
+      "tools_and_standards": "PCSWMM, bathymetry, vertical electrical sounding, GIS.",
+      "image": "/img/vcnr.jpg",
+      "image_alt": "Lake and stream layout with overflow drains at the golf resort",
+      "image_caption": "Existing and proposed lakes with overflow drains",
+      "more_images": [],
+      "map": {
+        "precision": "site",
+        "sites_label": "",
+        "sites": [
+          {
+            "name": "Sakleshpur",
+            "lon": 75.78,
+            "lat": 12.94
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-11",
+      "slug": "sewage-reuse",
+      "stage": {
+        "no": "05",
+        "key": "reuse",
+        "name": "Reuse and groundwater"
+      },
+      "title": "Treated city sewage as an industrial water source",
+      "short_title": "Treated sewage reuse, Jharsuguda",
+      "where": "Jharsuguda, Odisha",
+      "client_or_programme": "VEXL",
+      "when": "Started December 2024",
+      "ongoing": false,
+      "sectors": [
+        "Industry and energy",
+        "Government and utilities"
+      ],
+      "headline_figures": [
+        {
+          "value": "19",
+          "label": "Industrial water demand",
+          "unit": "MLD",
+          "icon": "Factory"
+        },
+        {
+          "value": "80",
+          "label": "DGPS survey area",
+          "unit": "km²",
+          "icon": "Scan"
+        },
+        {
+          "value": "Tertiary",
+          "label": "Treatment level for pipeline reuse",
+          "unit": "",
+          "icon": "Settings2"
+        }
+      ],
+      "summary": "A feasibility study to meet a large industrial demand from the city's own treated sewage.",
+      "impact": "An alternative to drawing 19 MLD from a reservoir.",
+      "scope_and_method": [
+        "Hydrological mapping and hydraulic analysis of the water and wastewater systems",
+        "Upgraded sewage collection, tertiary treatment and a conveyance pipeline designed",
+        "Phased implementation plan with cost estimates and environmental assessment"
+      ],
+      "tools_and_standards": "DGPS survey, hydraulic network analysis, GIS.",
+      "image": null,
+      "image_alt": null,
+      "image_caption": null,
+      "more_images": [],
+      "map": {
+        "precision": "site",
+        "sites_label": "",
+        "sites": [
+          {
+            "name": "Jharsuguda",
+            "lon": 84.01,
+            "lat": 21.85
+          }
+        ]
+      }
+    },
+    {
+      "id": "P-12",
+      "slug": "lakes",
+      "stage": {
+        "no": "06",
+        "key": "lakes",
+        "name": "Lakes and rivers"
+      },
+      "title": "Lake rejuvenation that restores water quality for farms and cities",
+      "short_title": "Lake and channel rejuvenation",
+      "where": "Karnataka, Telangana and Rajasthan",
+      "client_or_programme": "Public agencies",
+      "when": "Multiple assignments",
+      "ongoing": false,
+      "sectors": [
+        "Government and utilities"
+      ],
+      "headline_figures": [
+        {
+          "value": "150",
+          "label": "Proposed bioremediation capacity",
+          "unit": "MLD",
+          "icon": "Droplet"
+        },
+        {
+          "value": "20,000",
+          "label": "Farmers using the lake’s water",
+          "unit": "",
+          "icon": "Users"
+        }
+      ],
+      "summary": "Hydrology, treatment and water quality modelling for polluted urban lakes and channels.",
+      "impact": "Cleaner lake water for 20,000 farmers downstream.",
+      "scope_and_method": [
+        "Byramangala Lake, Karnataka: 150 MLD bioremediation treatment proposed to restore irrigation water",
+        "Durgam Cheruvu, Hyderabad: hydrological assessment and treatment plant redesign within a limited footprint",
+        "Amanishah Channel, Jaipur: storm water and water quality modelling with PCSWMM and QUAL2K"
+      ],
+      "tools_and_standards": "SWMM, PCSWMM, QUAL2K.",
+      "image": null,
+      "image_alt": null,
+      "image_caption": null,
+      "more_images": [],
+      "map": {
+        "precision": "site",
+        "sites_label": "Sites",
+        "sites": [
+          {
+            "name": "Byramangala Lake",
+            "lon": 77.42,
+            "lat": 12.77
+          },
+          {
+            "name": "Durgam Cheruvu, Hyderabad",
+            "lon": 78.39,
+            "lat": 17.43
+          },
+          {
+            "name": "Amanishah Channel, Jaipur",
+            "lon": 75.78,
+            "lat": 26.87
+          }
+        ]
+      }
+    }
+  ]
+}

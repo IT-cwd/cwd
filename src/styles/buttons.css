@@ -1,0 +1,29 @@
+.btn,
+.round,
+.controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+.btn {
+  background: var(--blue);
+  color: white;
+  gap: 18px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0 24px;
+  height: 54px;
+  white-space: nowrap;
+  width: max-content;
+}
+.btn:hover {
+  background: #0647ab;
+  transform: translateY(-2px);
+}
+.btn.contact {
+  height: 46px;
+  padding: 0 21px;
+  gap: 13px;
+}

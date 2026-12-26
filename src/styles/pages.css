@@ -1,0 +1,86 @@
+.banner {
+  padding: 95px 0;
+}
+.banner h1 {
+  font-size: clamp(40px, 4.4vw, 72px);
+  max-width: 900px;
+}
+.banner p {
+  max-width: 700px;
+}
+.split,
+.team {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 55px;
+  align-items: start;
+}
+.wrap.split {
+  margin: auto;
+  min-height: 70vh;
+}
+.link {
+  gap: 10px;
+  font-weight: 550;
+  margin: 16px 0;
+}
+.link svg {
+  width: 19px;
+  color: var(--blue);
+}
+.team img {
+  width: 94px;
+  border-radius: 10px;
+  float: right;
+  margin-left: 20px;
+}
+.fact,
+form {
+  padding: 30px;
+  border-radius: 12px;
+}
+li {
+  color: #485f76;
+  margin: 12px 0;
+}
+figure {
+  margin: 0;
+}
+figcaption {
+  font-size: 13px;
+  margin: 12px 0 32px;
+}
+iframe {
+  width: 100%;
+  height: 900px;
+  border: 0;
+  display: block;
+}
+select,
+input,
+textarea {
+  padding: 12px 14px;
+  border: 1px solid #bdcfe0;
+  border-radius: 6px;
+  background: white;
+  max-width: 100%;
+}
+input,
+textarea,
+label {
+  display: block;
+  width: 100%;
+}
+label,
+form p {
+  font-size: 14px;
+  margin: 14px 0;
+}
+input,
+textarea {
+  margin-top: 5px;
+  font-size: 16px;
+}
+.prose {
+  max-width: 760px;
+  font-size: 20px;
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "rainfall",
+    "title": "Why the timing of rainfall matters",
+    "pic": "floodplain",
+    "body": [
+      "A daily rainfall total tells us how much water fell. To size a drain, we also need to know how quickly it arrived. The same volume spread over a day can produce a very different peak flow from an intense afternoon storm.",
+      "For a 24-hour design storm, our engineers divide rainfall into 15-minute blocks. We route the runoff through subcatchments and drains, tracking where peaks from different neighbourhoods coincide.",
+      "That timing helps distinguish a pipe that is too small from a downstream bottleneck. It also shows where temporary storage could reduce peak flows before they reach a vulnerable junction."
+    ],
+    "project": "six-cities"
+  },
+  {
+    "slug": "models",
+    "title": "How we check a city flood map",
+    "pic": "river-basin",
+    "body": [
+      "A drainage network carries water below the street. When a drain fills, water can move across the surface into another catchment. A model needs to account for both paths.",
+      "In our six-city programme, survey teams recorded drain levels, inlets and crossings. Engineers used terrain data to trace catchments and connected the surface to the pipe network in PCSWMM.",
+      "An independent HEC-RAS 2D run provides a second check. Where the maps disagree, engineers can revisit terrain, crossings and boundary conditions before recommending works."
+    ],
+    "project": "six-cities"
+  },
+  {
+    "slug": "supply",
+    "title": "From a reservoir to a village tank",
+    "pic": "canal",
+    "body": [
+      "A regional water scheme has to serve villages at different elevations. Distance alone cannot tell us which tank will be hardest to fill.",
+      "Engineers represent the source, pumps, pipes and tanks as a connected hydraulic network. The model accounts for the lift to higher ground and pressure lost along each pipe.",
+      "Our Karnataka portfolio includes nine multi-village schemes and three towns. Explore their drawings to see how pumping mains connect to gravity feeders and local distribution networks."
+    ],
+    "project": "karnataka-supply"
+  }
+]

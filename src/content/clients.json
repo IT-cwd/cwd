@@ -1,0 +1,46 @@
+{
+  "clients": [
+    {
+      "name": "Government of Karnataka",
+      "logo": "/img/clients/karnataka.png"
+    },
+    {
+      "name": "GHMC",
+      "logo": "/img/clients/ghmc.png"
+    },
+    {
+      "name": "Vexl",
+      "logo": "/img/clients/vexl.png"
+    },
+    {
+      "name": "Tata Projects",
+      "logo": "/img/clients/tata-projects.png"
+    },
+    {
+      "name": "AMC",
+      "logo": "/img/clients/amc.png"
+    },
+    {
+      "name": "IIT Kanpur",
+      "logo": "/img/clients/iit-kanpur.png"
+    },
+    {
+      "name": "Christian Medical College Vellore",
+      "logo": "/img/clients/cmc-vellore.png"
+    },
+    {
+      "name": "Bill Forge India",
+      "logo": "/img/clients/bill-forge.png"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Environmental consultancy office providing turnkey solutions. They take up lake rejuvenation, sewage treatment and water treatment solutions.",
+      "author": "Saritha Sangameswaran"
+    },
+    {
+      "text": "They do a lot of projects to conserve, rejuvenate, and clean water and water bodies!",
+      "author": "Eeshan Vasisht"
+    }
+  ]
+}

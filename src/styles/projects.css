@@ -1,0 +1,246 @@
+.case-study .banner {
+  padding: clamp(36px, 4.4vw, 76px) 0;
+}
+.case-study .banner h1 {
+  font-size: clamp(32px, 3.6vw, 58px);
+  max-width: 22em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.project-meta,
+.project-meta span,
+.project-next a,
+.project-figures dt {
+  display: flex;
+  align-items: center;
+}
+.project-meta {
+  gap: 12px 28px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.project-meta span {
+  gap: 9px;
+}
+.project-meta svg {
+  color: #80dbff;
+}
+.back-projects {
+  font-size: 14px;
+  margin: 26px 0 30px;
+  width: fit-content;
+}
+.project-overview,
+.project-method .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 110px);
+}
+.project-overview {
+  padding-bottom: 64px;
+}
+.project-overview h2 {
+  margin: 0 0 16px;
+}
+.project-summary,
+.project-impact p {
+  font-family: Manrope, Arial, sans-serif;
+  color: var(--navy);
+  font-size: clamp(21px, 1.75vw, 30px);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.project-figures {
+  margin: 30px 0 0;
+  border-top: 1px solid var(--line);
+}
+.project-figures > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+.project-figures dt {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #354d68;
+  gap: 16px;
+}
+.project-figures svg {
+  width: 28px;
+  height: 28px;
+  color: #087abc;
+}
+.project-figures dd {
+  margin: 0;
+  color: var(--blue);
+  font:
+    750 clamp(26px, 2.55vw, 44px)/1.15 Manrope,
+    sans-serif;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.project-figures dd span {
+  font-weight: 600;
+  font-size: 0.58em;
+  letter-spacing: 0;
+}
+.drawing-preview {
+  position: relative;
+  width: 100%;
+  display: block;
+  background: #f2f6f9;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+.drawing-preview img {
+  width: 100%;
+  height: clamp(300px, 30vw, 480px);
+  object-fit: contain;
+}
+.drawing-preview span,
+.project-drawing dialog button {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  border-radius: 50%;
+  padding: 12px;
+  color: white;
+  background: var(--navy);
+  box-shadow: 0 2px 10px #09234a29;
+}
+.drawing-preview:hover span,
+.project-drawing dialog button:hover {
+  background: var(--blue);
+}
+.project-drawing figcaption {
+  margin: 12px 0 0;
+  color: #506378;
+  line-height: 1.5;
+}
+.project-drawing dialog {
+  width: min(94vw, 1400px);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+}
+.project-drawing dialog::backdrop {
+  background: #02162ee0;
+}
+.project-drawing dialog img {
+  width: 100%;
+  height: 75vh;
+  object-fit: contain;
+}
+.project-drawing dialog p {
+  margin: 12px 20px;
+  text-align: center;
+  font-size: 14px;
+}
+body:has(.project-drawing dialog[open]) {
+  overflow: hidden;
+}
+.project-method {
+  background: #f2f7fc;
+  padding: 60px 0;
+}
+.project-method .wrap {
+  align-items: start;
+}
+.project-method h2 {
+  font-size: clamp(30px, 2.7vw, 42px);
+  margin-top: 0;
+}
+.project-method ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: steps;
+}
+.project-method li {
+  display: flex;
+  gap: 18px;
+  counter-increment: steps;
+  margin: 0;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.project-method li:before {
+  content: counter(steps, decimal-leading-zero);
+  font-weight: 650;
+  color: var(--blue);
+}
+.project-impact {
+  padding-left: 24px;
+  border-left: 3px solid #0ca8ee;
+}
+.project-impact p {
+  margin-top: 14px;
+}
+.project-impact + h3 {
+  margin-top: 40px;
+}
+.project-next {
+  padding: 36px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.project-next a {
+  gap: 24px;
+  font-weight: 600;
+  font-size: 18px;
+}
+.project-next small {
+  display: block;
+  margin-bottom: 4px;
+}
+.project-next a:hover {
+  color: var(--blue);
+}
+@media (max-width: 960px) {
+  .project-overview,
+  .project-method .wrap {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .drawing-preview img {
+    height: auto;
+    max-height: 480px;
+  }
+  .project-overview {
+    padding-bottom: 40px;
+  }
+  .project-method {
+    padding: 38px 0;
+  }
+}
+@media (max-width: 550px) {
+  .project-meta {
+    font-size: 13px;
+  }
+  .project-figures > div {
+    gap: 10px;
+    padding: 16px 0;
+  }
+  .project-figures dt {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .project-figures svg {
+    width: 21px;
+    height: 21px;
+  }
+  .project-figures dd {
+    font-size: clamp(20px, 5.8vw, 26px);
+  }
+  .project-next a {
+    font-size: 16px;
+  }
+}
