@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { links, socialLinks } from "../src/config/site.js";
+import {
+  address,
+  email,
+  phone,
+  links,
+  socialLinks,
+} from "../src/config/site.js";
 import { webPath, filePath, aliases } from "../src/config/paths.js";
 const read = (f) => readFileSync(f, "utf8");
 const json = (f) => JSON.parse(read("src/content/" + f + ".json"));
@@ -33,8 +39,19 @@ test("Both outputs contain the same fully rendered pages with valid links", () =
       assert.equal(read("dist/" + filePath(alias)), html, alias);
     for (const [, path] of html.matchAll(/(?:src|href|data-art)="(\/[^"]+)"/g))
       assert.ok(existsSync("dist/" + filePath(path)), key + " " + path);
-    for (const link of Object.values(socialLinks))
-      assert.ok(html.includes(link));
+    const footer = html.split("<footer>")[1].split("</footer>")[0];
+    for (const value of [
+      `© ${new Date().getFullYear()} Clear Water Dynamics Private Limited`,
+      address,
+      "mailto:" + email,
+      "tel:" + phone.replaceAll(" ", ""),
+      "Quick links",
+      "Follow us",
+      ...Object.values(socialLinks),
+    ])
+      assert.ok(footer.includes(value), key + " footer missing " + value);
+    assert.equal((footer.match(/data:image\/svg\+xml/g) || []).length, 4);
+    assert.doesNotMatch(footer, /<iframe/);
   }
 });
 test("Legacy bookmarks and ERP redirects still work", () => {
@@ -91,5 +108,30 @@ test("Project map, figures, disciplines and state-only locations agree", () => {
         'href="/projects/' + p.slug + '/"',
       ),
     );
+  }
+});
+
+test("Every page uses the official CWD mark on a light favicon background", () => {
+  const icon = read("dist/img/brand/cwd-mark.svg");
+  assert.ok(icon.includes('fill="white"'));
+  assert.ok(
+    icon.includes(
+      readFileSync("public/img/brand/cwd-logo.jpg").toString("base64"),
+    ),
+  );
+  const offline =
+    "data:image/svg+xml;base64," + Buffer.from(icon).toString("base64");
+  for (const key of keys) {
+    for (const [file, url] of [
+      ["dist/" + filePath(webPath(key)), "/img/brand/cwd-mark.svg"],
+      ["preview/" + key + ".html", offline],
+    ]) {
+      assert.ok(
+        read(file).includes(
+          `<link rel="icon" type="image/svg+xml" href="${url}">`,
+        ),
+        file,
+      );
+    }
   }
 });

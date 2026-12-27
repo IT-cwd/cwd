@@ -37,6 +37,15 @@ async function run(target) {
     w.HTMLDialogElement.prototype.close = function () {
       this.open = false;
     };
+    const RealDate = w.Date;
+    let clock = new RealDate(2026, 11, 31, 23, 59, 59);
+    if (f === "careers.html") {
+      w.Date = class extends RealDate {
+        constructor(...args) {
+          super(...(args.length ? args : [clock.getTime()]));
+        }
+      };
+    }
     w.eval(text("experience.js"));
     await delay(65);
     const get = (selector) => {
@@ -54,8 +63,20 @@ async function run(target) {
         get(s).textContent.includes(v),
         f + " expected " + v + " " + get(s).textContent.slice(0, 45),
       );
+    if (f === "careers.html") {
+      check(".copyright", "© 2026 Clear Water Dynamics Private Limited");
+      clock = new RealDate(2027, 0, 1);
+      w.dispatchEvent(new w.Event("pageshow"));
+      await delay(20);
+      check(".copyright", "© 2027 Clear Water Dynamics Private Limited");
+    }
+    get(".browse .page-grid");
+    get(".browse .menu-lines");
     await click(".browse");
-    assert(get("dialog").open, f);
+    assert(get("#site-navigation").open, f);
+    for (const link of d.querySelectorAll(".mast nav a")) {
+      assert(get('.drawer a[href="' + link.getAttribute("href") + '"]'), f);
+    }
     await click(".drawer button");
     assert(!get("dialog").open);
     if (f === "company.html") {

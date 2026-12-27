@@ -4,17 +4,23 @@ The website uses the multipage design formerly called Edition. All changes go in
 
 ## Commands
 
-Use Node.js 22.13 or newer and run `npm install` from this folder. The optional cwebp executable reduces offline download size. The package command uses zip.
+Use Node.js 22.13 or newer and run `npm ci` from this folder. The optional cwebp executable reduces offline download size. The package command uses zip.
 
 | Command | Result |
 | --- | --- |
 | `npm run dev` | Builds, watches source and assets, and serves http://localhost:5173/ |
 | `npm start` | Builds and serves the current site without watching |
-| `npm run build` | Generates the web and offline outputs |
+| `npm run build` | Builds and tests the web and offline outputs |
 | `npm test` | Rebuilds and checks both outputs, interactions, links, map data and redirects |
 | `npm run package` | Runs tests and writes CWD-team-preview.zip |
 
 Use one server at a time. Refresh the browser after the development server reports a rebuild. Stop it with Ctrl+C in its terminal. Set PORT to choose another port.
+
+## Deployment checks
+
+The Website workflow runs on pushes, pull requests and merge queues. It uploads the tested `dist/` directory as the `cwd-website` artifact only after `npm run build` passes. The offline preview stays separate.
+
+Require **Website checks** on protected branches in GitHub. Configure any external deployment service to deploy the tested artifact or run `npm ci && npm run build` and publish `dist/` only on success. Running `node scripts/build.mjs` directly skips the test suite.
 
 ## Source layout
 
