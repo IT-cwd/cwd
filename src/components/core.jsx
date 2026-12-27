@@ -1,23 +1,16 @@
+import { Footer } from "./Footer";
 import { useRef, useState } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
   ArrowLeft,
   Grid2X2,
+  Menu,
   X,
   ChevronRight,
   Waves,
 } from "lucide-react";
-import {
-  services,
-  primary,
-  site,
-  groups,
-  routes,
-  href,
-  email,
-  socialLinks,
-} from "../routes";
+import { services, primary, site, groups, routes, href } from "../routes";
 
 export const fmt = (i) => String(i + 1).padStart(2, "0");
 export const photo = (p) => "/img/photos/" + p + ".jpg";
@@ -174,17 +167,25 @@ export function Shell({ page, children }) {
           </nav>
           <Go to="contact">Contact us</Go>
           <button
-            aria-label="Browse all pages"
+            aria-label="Open navigation menu"
+            aria-haspopup="dialog"
+            aria-controls="site-navigation"
             title="All pages"
             className="browse"
             onClick={() => dlg.current.showModal()}
           >
-            <Grid2X2 />
+            <Grid2X2 className="page-grid" aria-hidden="true" />
+            <Menu className="menu-lines" size={26} aria-hidden="true" />
             <span>All pages</span>
           </button>
         </div>
       </header>
-      <dialog className="drawer" ref={dlg} aria-label="Site navigation">
+      <dialog
+        id="site-navigation"
+        className="drawer"
+        ref={dlg}
+        aria-label="Site navigation"
+      >
         <div className="line">
           <h2>All pages</h2>
           <button
@@ -197,45 +198,7 @@ export function Shell({ page, children }) {
         <Directory />
       </dialog>
       <main>{children}</main>
-      <footer>
-        <div className="frame">
-          <div className="line">
-            <div>
-              <small>Bengaluru · India</small>
-              <h2>Clear Water Dynamics</h2>
-            </div>
-            <a href={"mailto:" + email}>
-              {email} <ArrowUpRight size={17} />
-            </a>
-          </div>
-          <div className="foot">
-            {[
-              "company",
-              "careers",
-              "contact",
-              "portal",
-              "networks",
-              "brochure",
-              "presentation",
-              "directory",
-            ].map((k) => (
-              <a key={k} href={href(k)}>
-                {site[k]}
-              </a>
-            ))}
-          </div>
-          <div className="line">
-            <span>© Clear Water Dynamics</span>
-            <div className="foot">
-              {Object.entries(socialLinks).map(([name, link]) => (
-                <a key={name} href={link}>
-                  {name}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

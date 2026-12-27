@@ -22,9 +22,16 @@ process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 const targets = ["dist", "preview"];
 const read = (file) => readFileSync(file, "utf8");
 const require = createRequire(import.meta.url);
-const favicon = readFileSync("public/img/brand/cwd-favicon.png").toString(
-  "base64",
-);
+const buildYear = new Date().getFullYear();
+// Frame just the CWD monogram from the original 500 × 141 company logo.
+const logo = readFileSync("public/img/brand/cwd-logo.jpg").toString("base64");
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224">
+  <rect width="224" height="224" rx="42" fill="white"/>
+  <svg y="78" width="224" height="68" viewBox="17 28 224 68" overflow="hidden">
+    <image width="500" height="141" href="data:image/jpeg;base64,${logo}"/>
+  </svg>
+</svg>`;
+const iconPath = "img/brand/cwd-mark.svg";
 const styles = ["foundation", "practice", "work", "people", "responsive"]
   .map((k) => read("src/styles/" + k + ".css"))
   .join("\n");
@@ -107,11 +114,13 @@ async function generate(stage, target) {
     dir = join(stage, target);
   const opts = {
     jsx: "automatic",
+    loader: { ".svg": "dataurl" },
     minify: true,
     bundle: true,
     define: {
       "process.env.NODE_ENV": '"production"',
       __OFFLINE__: String(offline),
+      __BUILD_YEAR__: String(buildYear),
     },
   };
   const serverFile = resolve(stage, target + ".cjs");
@@ -132,25 +141,22 @@ async function generate(stage, target) {
   if (!offline) {
     writeFeed(dir);
     cpSync("public/networks-lite.json", join(dir, "networks-lite.json"));
-    cpSync(
-      "public/img/brand/cwd-favicon.png",
-      join(dir, "img/brand/cwd-favicon.png"),
-    );
+    save(dir, iconPath, favicon);
   }
   const route = (key) => (offline ? key + ".html" : webPath(key));
   const urls = new Set(pages.map((p) => route(p.page)));
   assert.equal(urls.size, pages.length);
   const base = offline ? "" : "/";
   const icon = offline
-    ? "data:image/png;base64," + favicon
-    : "/img/brand/cwd-favicon.png";
+    ? "data:image/svg+xml;base64," + Buffer.from(favicon).toString("base64")
+    : "/" + iconPath;
   for (const { page, title, markup } of pages) {
     assert(/^[a-z0-9-]+$/.test(page), page);
     const safeTitle = title
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
       .replaceAll('"', "&quot;");
-    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle} | Clear Water Dynamics</title><meta name="description" content="${safeTitle} at Clear Water Dynamics, a water engineering consultancy in Bengaluru."><link rel="icon" href="${icon}"><link rel="stylesheet" href="${base}design.css"><link rel="stylesheet" href="${base}illustrations.css"><script defer src="${base}experience.js"></script></head><body data-page="${page}"><div id="cwd">${markup}</div></body></html>`;
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle} | Clear Water Dynamics</title><meta name="description" content="${safeTitle} at Clear Water Dynamics, a water engineering consultancy in Bengaluru."><link rel="icon" type="image/svg+xml" href="${icon}"><link rel="stylesheet" href="${base}design.css"><link rel="stylesheet" href="${base}illustrations.css"><script defer src="${base}experience.js"></script></head><body data-page="${page}"><div id="cwd">${markup}</div></body></html>`;
     assert(!/NaN|undefined|data-art=""/.test(html), page);
     for (const [, link] of markup.matchAll(/href="([^"]+)"/g)) {
       if (link.startsWith("#"))

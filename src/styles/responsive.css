@@ -6,9 +6,6 @@
     gap: 16px;
     font-size: 14px;
   }
-  .browse span {
-    display: none;
-  }
   .mast.frame {
     width: 94%;
   }
@@ -23,8 +20,19 @@
   }
 }
 @media (max-width: 920px) {
-  .mast nav {
+  .mast nav,
+  .browse .page-grid,
+  .browse span {
     display: none;
+  }
+  .browse {
+    flex: 0 0 44px;
+    height: 44px;
+    justify-content: center;
+    margin-right: -9px;
+  }
+  .browse .menu-lines {
+    display: block;
   }
   .mast .go {
     margin-left: auto;
