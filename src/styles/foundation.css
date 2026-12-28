@@ -207,9 +207,14 @@ header {
   background-size: contain;
   background-position: center;
 }
-.brand {
-  width: clamp(158px, 14vw, 215px);
-  aspect-ratio: 500/141;
+.brand-full {
+  width: clamp(158px, 16vw, 240px);
+  aspect-ratio: 2824 / 513;
+}
+.brand-compact {
+  display: none;
+  width: 148px;
+  aspect-ratio: 1282 / 505;
 }
 nav {
   margin-left: auto;

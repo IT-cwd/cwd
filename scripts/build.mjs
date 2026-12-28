@@ -23,15 +23,8 @@ const targets = ["dist", "preview"];
 const read = (file) => readFileSync(file, "utf8");
 const require = createRequire(import.meta.url);
 const buildYear = new Date().getFullYear();
-// Frame just the CWD monogram from the original 500 × 141 company logo.
-const logo = readFileSync("public/img/brand/cwd-logo.jpg").toString("base64");
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224">
-  <rect width="224" height="224" rx="42" fill="white"/>
-  <svg y="78" width="224" height="68" viewBox="17 28 224 68" overflow="hidden">
-    <image width="500" height="141" href="data:image/jpeg;base64,${logo}"/>
-  </svg>
-</svg>`;
-const iconPath = "img/brand/cwd-mark.svg";
+const iconPath = "img/brand/cwd-favicon.svg";
+const favicon = read("public/" + iconPath);
 const styles = ["foundation", "practice", "work", "people", "responsive"]
   .map((k) => read("src/styles/" + k + ".css"))
   .join("\n");
@@ -50,13 +43,13 @@ function media(dir, pages, offline) {
     assets.add("/img/photos/" + file + ".jpg");
   const images = [];
   for (const file of assets) {
-    assert(/^\/img\/[\w/-]+\.(jpg|png)$/.test(file), file);
+    assert(/^\/img\/[\w/-]+\.(jpg|png|svg)$/.test(file), file);
     const source = "public" + file;
     let url = file;
     if (offline) {
       let bytes = readFileSync(source);
-      let type = file.endsWith(".png") ? "png" : "jpeg";
-      if (!file.includes("/brand/")) {
+      let type = { png: "png", jpg: "jpeg", svg: "svg+xml" }[file.split(".").pop()];
+      if (type !== "svg+xml") {
         try {
           const width = file.includes("/clients/")
             ? 220

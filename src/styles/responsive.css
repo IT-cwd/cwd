@@ -20,6 +20,12 @@
   }
 }
 @media (max-width: 920px) {
+  .brand-full {
+    display: none;
+  }
+  .brand-compact {
+    display: block;
+  }
   .mast nav,
   .browse .page-grid,
   .browse span {
@@ -109,8 +115,8 @@
     min-height: 68px;
     gap: 10px;
   }
-  .brand {
-    width: clamp(124px, 41vw, 176px);
+  .brand-compact {
+    width: min(36vw, 124px);
   }
   .mast .go {
     font-size: 12px;

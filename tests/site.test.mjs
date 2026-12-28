@@ -111,19 +111,29 @@ test("Project map, figures, disciplines and state-only locations agree", () => {
   }
 });
 
+test("Responsive header logos are available online and offline", () => {
+  for (const name of ["cwd-logo", "cwd-logo-no-tagline"]) {
+    const path = "/img/brand/" + name + ".svg";
+    const svg = read("public" + path);
+    assert.equal(read("dist" + path), svg);
+    assert.ok(read("preview/illustrations.css").includes(
+      "data:image/svg+xml;base64," + Buffer.from(svg).toString("base64"),
+    ));
+    for (const key of keys)
+      assert.ok(read("preview/" + key + ".html").includes(`data-art="${path}"`), key);
+  }
+});
+
 test("Every page uses the official CWD mark on a light favicon background", () => {
-  const icon = read("dist/img/brand/cwd-mark.svg");
+  const icon = read("dist/img/brand/cwd-favicon.svg");
   assert.ok(icon.includes('fill="white"'));
-  assert.ok(
-    icon.includes(
-      readFileSync("public/img/brand/cwd-logo.jpg").toString("base64"),
-    ),
-  );
+  assert.equal(icon, read("public/img/brand/cwd-favicon.svg"));
+  assert.doesNotMatch(icon, /<image/);
   const offline =
     "data:image/svg+xml;base64," + Buffer.from(icon).toString("base64");
   for (const key of keys) {
     for (const [file, url] of [
-      ["dist/" + filePath(webPath(key)), "/img/brand/cwd-mark.svg"],
+      ["dist/" + filePath(webPath(key)), "/img/brand/cwd-favicon.svg"],
       ["preview/" + key + ".html", offline],
     ]) {
       assert.ok(
