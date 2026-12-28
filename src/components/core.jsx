@@ -145,8 +145,13 @@ export function Shell({ page, children }) {
         <div className="frame mast">
           <a href={href("index")} aria-label="CWD home">
             <Art
-              src="/img/brand/cwd-logo.jpg"
-              cls="brand"
+              src="/img/brand/cwd-logo.svg"
+              cls="brand brand-full"
+              label="Clear Water Dynamics"
+            />
+            <Art
+              src="/img/brand/cwd-logo-no-tagline.svg"
+              cls="brand brand-compact"
               label="Clear Water Dynamics"
             />
           </a>
